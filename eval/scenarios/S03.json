@@ -1,0 +1,88 @@
+{
+ "id": "S03",
+ "title": "Replica reported after its file was deleted",
+ "source": "LogHub HDFS_v1",
+ "split": "heldout",
+ "focus_key": "blk_5530523983338904827",
+ "plausible_causes": [
+  "metadata_inconsistency"
+ ],
+ "supporting_lines": [
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  22
+ ],
+ "contradicting_lines": [],
+ "misleading_lines": [],
+ "note": "The replica is reported after the delete, so it belongs to no file. The original write finished normally.",
+ "claims": [
+  {
+   "id": "S03-good",
+   "category": "metadata_inconsistency",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "S03-overclaim",
+   "category": "metadata_inconsistency",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S03-wrong",
+   "category": "write_pipeline_failure",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    21
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S03-invented-line",
+   "category": "metadata_inconsistency",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

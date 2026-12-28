@@ -1,0 +1,69 @@
+{
+ "id": "S10",
+ "title": "Errors after a configuration change, with missing timestamps",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": null,
+ "plausible_causes": [
+  "bad_deployment"
+ ],
+ "supporting_lines": [
+  2,
+  3,
+  4,
+  7
+ ],
+ "contradicting_lines": [
+  6
+ ],
+ "misleading_lines": [],
+ "note": "Two key lines have no timestamp, so their order is known only from the file.",
+ "claims": [
+  {
+   "id": "S10-good",
+   "category": "bad_deployment",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2,
+    3,
+    4,
+    7
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "S10-overclaim",
+   "category": "bad_deployment",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    2,
+    3,
+    4,
+    7
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S10-wrong",
+   "category": "resource_exhaustion",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    1,
+    5,
+    8
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S10-invented-line",
+   "category": "bad_deployment",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

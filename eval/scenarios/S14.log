@@ -1,0 +1,7 @@
+2026-03-10T09:00:00.000+01:00 INFO auth-api token issued for client mobile, valid 3600 s
+2026-03-10T07:52:01.000Z WARN node-7 time synchronisation lost, clock offset -481 s
+2026-03-10T07:52:05.000Z ERROR node-7 token rejected: issued in the future (iat is 475 s ahead)
+2026-03-10T07:52:09.000Z ERROR node-7 authentication failed for client mobile
+2026-03-10T08:00:12.000Z INFO node-8 token accepted for client mobile
+2026-03-10T08:03:00.000Z INFO node-7 clock stepped by 481 s, time synchronised
+2026-03-10T08:03:20.000Z INFO node-7 token accepted for client mobile

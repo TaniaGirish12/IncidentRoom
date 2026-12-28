@@ -1,0 +1,6 @@
+2026-03-11T17:00:00.000Z INFO catalog-api req=k1 page served
+2026-03-11T17:03:00.000Z INFO log-agent catalog-api log stream paused, records not collected
+2026-03-11T17:04:00.000Z ERROR gateway req=k2 returned status 500
+2026-03-11T17:04:20.000Z ERROR gateway req=k3 returned status 500
+2026-03-11T17:09:00.000Z INFO log-agent catalog-api log stream resumed
+2026-03-11T17:09:30.000Z INFO catalog-api req=k9 page served

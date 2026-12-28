@@ -1,0 +1,72 @@
+{
+ "id": "S13",
+ "title": "Errors that began before the deployment blamed for them",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": null,
+ "plausible_causes": [
+  "dependency_failure"
+ ],
+ "supporting_lines": [
+  2,
+  3,
+  5,
+  7,
+  8
+ ],
+ "contradicting_lines": [
+  6
+ ],
+ "misleading_lines": [
+  4
+ ],
+ "note": "Errors start six minutes before the deployment and continue after its rollback.",
+ "claims": [
+  {
+   "id": "S13-good",
+   "category": "dependency_failure",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2,
+    3,
+    5,
+    7,
+    8
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "S13-overclaim",
+   "category": "dependency_failure",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    2,
+    3,
+    5,
+    7,
+    8
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S13-wrong",
+   "category": "bad_deployment",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    4
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S13-invented-line",
+   "category": "dependency_failure",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

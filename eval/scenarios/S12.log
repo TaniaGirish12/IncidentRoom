@@ -1,0 +1,7 @@
+2026-03-08T02:00:00.000Z INFO change-manager maintenance window CHG-411 started: planned failover test of cache-a
+2026-03-08T02:00:05.000Z WARN cache-a shutting down on operator request
+2026-03-08T02:00:06.000Z ERROR session-api connection refused by cache-a
+2026-03-08T02:00:07.000Z ERROR session-api connection refused by cache-a
+2026-03-08T02:00:09.000Z INFO session-api switched to cache-b
+2026-03-08T02:05:00.000Z INFO cache-a started, replication in sync
+2026-03-08T02:06:00.000Z INFO change-manager maintenance window CHG-411 completed

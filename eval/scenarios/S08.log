@@ -1,0 +1,8 @@
+2026-03-03T23:58:10.000Z INFO payments-api req=p1 charge accepted
+2026-03-03T23:59:02.000Z ERROR log-archiver write failed: No space left on device /archive
+2026-03-03T23:59:30.000Z INFO payments-api disk usage 41% on /var
+2026-03-04T00:00:03.000Z ERROR payments-api req=p2 TLS handshake with bank-gateway failed: certificate has expired
+2026-03-04T00:00:09.000Z ERROR payments-api req=p3 TLS handshake with bank-gateway failed: certificate has expired
+2026-03-04T00:00:10.000Z WARN payments-api req=p3 charge not completed, will retry
+2026-03-04T00:00:31.000Z ERROR log-archiver write failed: No space left on device /archive
+2026-03-04T00:01:00.000Z WARN cert-monitor certificate bank-gateway-client notAfter=2026-03-04T00:00:00Z is past

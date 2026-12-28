@@ -1,0 +1,66 @@
+{
+ "id": "S14",
+ "title": "Rejected tokens on a node with a wrong clock",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": null,
+ "plausible_causes": [
+  "clock_skew"
+ ],
+ "supporting_lines": [
+  2,
+  3,
+  6
+ ],
+ "contradicting_lines": [
+  5
+ ],
+ "misleading_lines": [
+  4
+ ],
+ "note": "Offsets differ between services. The token is valid; the node clock is behind.",
+ "claims": [
+  {
+   "id": "S14-good",
+   "category": "clock_skew",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2,
+    3,
+    6
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "S14-overclaim",
+   "category": "clock_skew",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    2,
+    3,
+    6
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S14-wrong",
+   "category": "credential_expiry",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    4
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S14-invented-line",
+   "category": "clock_skew",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

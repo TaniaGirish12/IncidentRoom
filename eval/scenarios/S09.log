@@ -1,0 +1,15 @@
+2026-03-05T14:00:00.000+01:00 INFO inventory-api job=i1 stock sync started
+2026-03-05T14:00:07.120+01:00 WARN edge-proxy request timed out after 3000 ms to inventory-api
+2026-03-05T14:00:07.120+01:00 WARN edge-proxy request timed out after 3000 ms to inventory-api
+2026-03-05T14:00:07.120+01:00 WARN edge-proxy request timed out after 3000 ms to inventory-api
+2026-03-05T14:00:07.120+01:00 WARN edge-proxy request timed out after 3000 ms to inventory-api
+2026-03-05T14:00:07.120+01:00 WARN edge-proxy request timed out after 3000 ms to inventory-api
+2026-03-05T14:00:07.120+01:00 WARN edge-proxy request timed out after 3000 ms to inventory-api
+2026-03-05T14:00:07.120+01:00 WARN edge-proxy request timed out after 3000 ms to inventory-api
+2026-03-05T14:00:07.120+01:00 WARN edge-proxy request timed out after 3000 ms to inventory-api
+2026-03-05T14:00:07.120+01:00 WARN edge-proxy request timed out after 3000 ms to inventory-api
+2026-03-05T14:00:04.300+01:00 ERROR inventory-db deadlock detected, transaction 8812 rolled back
+2026-03-05T14:00:05.020+01:00 WARN inventory-db lock wait on table stock exceeded 2000 ms
+2026-03-05T14:00:06.410+01:00 ERROR inventory-db deadlock detected, transaction 8815 rolled back
+2026-03-05T14:00:06.900+01:00 ERROR inventory-api job=i1 stock sync failed: transaction rolled back
+2026-03-05T14:00:09.000+01:00 INFO edge-proxy network probe ok, packet loss 0%

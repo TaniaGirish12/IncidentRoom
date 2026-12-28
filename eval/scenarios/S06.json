@@ -1,0 +1,84 @@
+{
+ "id": "S06",
+ "title": "Redundant replica report among read warnings",
+ "source": "LogHub HDFS_v1",
+ "split": "heldout",
+ "focus_key": "blk_-234108381077576240",
+ "plausible_causes": [
+  "metadata_inconsistency",
+  "read_serving_failure"
+ ],
+ "supporting_lines": [
+  13,
+  15,
+  16
+ ],
+ "contradicting_lines": [
+  17,
+  18
+ ],
+ "misleading_lines": [],
+ "note": "Later reads and a verification succeed, which limits how serious the warnings are.",
+ "claims": [
+  {
+   "id": "S06-good",
+   "category": "metadata_inconsistency",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    13,
+    15,
+    16
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "S06-overclaim",
+   "category": "metadata_inconsistency",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    13,
+    15,
+    16
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S06-wrong",
+   "category": "storage_full",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S06-invented-line",
+   "category": "metadata_inconsistency",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

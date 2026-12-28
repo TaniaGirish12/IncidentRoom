@@ -1,0 +1,8 @@
+2026-03-09T15:00:00.000Z INFO booking-api req=b1 booking confirmed
+2026-03-09T15:04:00.000Z ERROR booking-api req=b2 upstream seatmap-service returned 503
+2026-03-09T15:04:30.000Z ERROR booking-api req=b3 upstream seatmap-service returned 503
+2026-03-09T15:10:00.000Z INFO booking-api deployment 12.1 completed
+2026-03-09T15:10:40.000Z ERROR booking-api req=b4 upstream seatmap-service returned 503
+2026-03-09T15:15:00.000Z INFO booking-api rollback to 12.0 completed
+2026-03-09T15:15:50.000Z ERROR booking-api req=b5 upstream seatmap-service returned 503
+2026-03-09T15:16:10.000Z WARN seatmap-service unavailable, 0 of 3 replicas ready

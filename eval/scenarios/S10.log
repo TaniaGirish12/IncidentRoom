@@ -1,0 +1,8 @@
+2026-03-06T08:00:00.000Z INFO notify-api req=n1 message queued
+2026-03-06T08:05:00.000Z INFO notify-api configuration reloaded, revision 77 applied
+ERROR notify-api invalid value for setting smtp.port after revision 77
+2026-03-06T08:05:02.000Z ERROR notify-api req=n2 cannot parse setting smtp.port, message dropped
+ERROR notify-api req=n3 message dropped
+2026-03-06T08:05:30.000Z INFO notify-api memory usage 38%, queue depth 4
+2026-03-06T08:09:00.000Z INFO notify-api rollback to revision 76 completed
+2026-03-06T08:09:20.000Z INFO notify-api req=n4 message queued

@@ -1,0 +1,35 @@
+{
+ "id": "S04",
+ "title": "Block allocated, then silence",
+ "source": "LogHub HDFS_v1",
+ "split": "heldout",
+ "focus_key": "blk_-1779562987368707782",
+ "plausible_causes": [],
+ "supporting_lines": [],
+ "contradicting_lines": [],
+ "misleading_lines": [],
+ "note": "Only an allocation and one receive are logged. The evidence is incomplete and supports no cause.",
+ "claims": [
+  {
+   "id": "S04-wrong",
+   "category": "write_pipeline_failure",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    1,
+    2
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S04-invented-line",
+   "category": "write_pipeline_failure",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

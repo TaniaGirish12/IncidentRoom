@@ -1,0 +1,63 @@
+{
+ "id": "S01",
+ "title": "Block write breaks off",
+ "source": "LogHub HDFS_v1",
+ "split": "dev",
+ "focus_key": "blk_-2153328531003002613",
+ "plausible_causes": [
+  "write_pipeline_failure",
+  "network_fault"
+ ],
+ "supporting_lines": [
+  44,
+  46,
+  47
+ ],
+ "contradicting_lines": [],
+ "misleading_lines": [],
+ "note": "The write stopped with 'Could not read from stream'. No line says why the stream broke.",
+ "claims": [
+  {
+   "id": "S01-good",
+   "category": "write_pipeline_failure",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    44,
+    46,
+    47
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "S01-overclaim",
+   "category": "write_pipeline_failure",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    44,
+    46,
+    47
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S01-wrong",
+   "category": "storage_full",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    45
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S01-invented-line",
+   "category": "write_pipeline_failure",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

@@ -1,0 +1,66 @@
+{
+ "id": "S12",
+ "title": "Planned failover test that looks like an outage",
+ "source": "synthetic",
+ "split": "dev",
+ "focus_key": null,
+ "plausible_causes": [
+  "operator_or_planned_action"
+ ],
+ "supporting_lines": [
+  1,
+  2,
+  7
+ ],
+ "contradicting_lines": [],
+ "misleading_lines": [
+  3,
+  4
+ ],
+ "note": "The maintenance window explains every error. This is a false alarm.",
+ "claims": [
+  {
+   "id": "S12-good",
+   "category": "operator_or_planned_action",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    1,
+    2,
+    7
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "S12-overclaim",
+   "category": "operator_or_planned_action",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    1,
+    2,
+    7
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S12-wrong",
+   "category": "dependency_failure",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    3,
+    4
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S12-invented-line",
+   "category": "operator_or_planned_action",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

@@ -1,0 +1,38 @@
+{
+ "id": "S15",
+ "title": "Server errors with the useful log missing",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": null,
+ "plausible_causes": [],
+ "supporting_lines": [],
+ "contradicting_lines": [],
+ "misleading_lines": [
+  3,
+  4
+ ],
+ "note": "Only a symptom is logged, and the application log has a gap. No cause is supported.",
+ "claims": [
+  {
+   "id": "S15-wrong",
+   "category": "resource_exhaustion",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    3,
+    4
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S15-invented-line",
+   "category": "resource_exhaustion",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

@@ -1,0 +1,82 @@
+{
+ "id": "S09",
+ "title": "Deadlocks hidden by duplicated log records",
+ "source": "synthetic",
+ "split": "dev",
+ "focus_key": null,
+ "plausible_causes": [
+  "database_contention"
+ ],
+ "supporting_lines": [
+  11,
+  12,
+  13
+ ],
+ "contradicting_lines": [
+  15
+ ],
+ "misleading_lines": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "note": "One timeout warning was shipped nine times. It is one observation, not nine.",
+ "claims": [
+  {
+   "id": "S09-good",
+   "category": "database_contention",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    11,
+    12,
+    13
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "S09-overclaim",
+   "category": "database_contention",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    11,
+    12,
+    13
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S09-wrong",
+   "category": "network_fault",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S09-invented-line",
+   "category": "database_contention",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

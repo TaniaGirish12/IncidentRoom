@@ -1,0 +1,127 @@
+{
+ "id": "S05",
+ "title": "Repeated failures while serving reads",
+ "source": "LogHub HDFS_v1",
+ "split": "heldout",
+ "focus_key": "blk_5511857923217309655",
+ "plausible_causes": [
+  "read_serving_failure",
+  "network_fault"
+ ],
+ "supporting_lines": [
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  37
+ ],
+ "contradicting_lines": [
+  36
+ ],
+ "misleading_lines": [],
+ "note": "Fifteen serve exceptions. The logged message is empty after the address, so the reason is unknown.",
+ "claims": [
+  {
+   "id": "S05-good",
+   "category": "read_serving_failure",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    37
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "S05-overclaim",
+   "category": "read_serving_failure",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    37
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S05-wrong",
+   "category": "metadata_inconsistency",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S05-invented-line",
+   "category": "read_serving_failure",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

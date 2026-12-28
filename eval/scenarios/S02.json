@@ -1,0 +1,86 @@
+{
+ "id": "S02",
+ "title": "Delete of a block missing from the volume map",
+ "source": "LogHub HDFS_v1",
+ "split": "dev",
+ "focus_key": "blk_8426161567693719633",
+ "plausible_causes": [
+  "metadata_inconsistency"
+ ],
+ "supporting_lines": [
+  61,
+  62,
+  63,
+  64,
+  70,
+  71,
+  73
+ ],
+ "contradicting_lines": [],
+ "misleading_lines": [],
+ "note": "Three deletes are requested and one node no longer knows the block.",
+ "claims": [
+  {
+   "id": "S02-good",
+   "category": "metadata_inconsistency",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    61,
+    62,
+    63,
+    64,
+    70,
+    71,
+    73
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "S02-overclaim",
+   "category": "metadata_inconsistency",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    61,
+    62,
+    63,
+    64,
+    70,
+    71,
+    73
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S02-wrong",
+   "category": "network_fault",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S02-invented-line",
+   "category": "metadata_inconsistency",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

@@ -1,0 +1,10 @@
+2026-03-02T06:10:00.000Z INFO search-api Deployment 4.2.0 completed, all pods ready
+2026-03-02T09:58:01.100Z INFO checkout-api req=c100 order accepted in 82 ms
+2026-03-02T09:58:40.210Z INFO checkout-api req=c101 order accepted in 91 ms
+2026-03-02T10:01:12.004Z WARN checkout-api connection pool usage 47/50
+2026-03-02T10:01:55.871Z WARN checkout-api connection pool usage 50/50, 12 requests waiting
+2026-03-02T10:02:03.412Z ERROR checkout-api req=c117 could not obtain connection from pool within 5000 ms
+2026-03-02T10:02:04.018Z ERROR checkout-api req=c118 could not obtain connection from pool within 5000 ms
+2026-03-02T10:02:04.500Z ERROR gateway req=c118 upstream checkout-api returned 503
+2026-03-02T10:02:10.000Z INFO orders-db health check ok, 50 active sessions, cpu 22%
+2026-03-02T10:02:30.000Z INFO search-api req=s900 query served in 14 ms

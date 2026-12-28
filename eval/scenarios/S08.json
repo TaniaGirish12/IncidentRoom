@@ -1,0 +1,68 @@
+{
+ "id": "S08",
+ "title": "Payment failures while an unrelated disk fills",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": null,
+ "plausible_causes": [
+  "credential_expiry"
+ ],
+ "supporting_lines": [
+  4,
+  5,
+  8
+ ],
+ "contradicting_lines": [
+  3
+ ],
+ "misleading_lines": [
+  2,
+  7
+ ],
+ "note": "The disk alert is on the log archiver. Payments fail on an expired certificate.",
+ "claims": [
+  {
+   "id": "S08-good",
+   "category": "credential_expiry",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    4,
+    5,
+    8
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "S08-overclaim",
+   "category": "credential_expiry",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    4,
+    5,
+    8
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S08-wrong",
+   "category": "storage_full",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2,
+    7
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "S08-invented-line",
+   "category": "credential_expiry",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}
