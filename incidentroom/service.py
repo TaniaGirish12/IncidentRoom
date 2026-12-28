@@ -186,6 +186,40 @@ def decide(db: DB, orch, user: dict, hyp_id: int, action: str, reason: str, stat
     return {"message": "Accepted as the working explanation. It is still not a verified root cause." if action == "accept" else "Revision saved as a new version."}
 
 
+def propose(db: DB, user: dict, case_id: int, category: str, statement: str, uncertainty: str, lines: list[int]) -> dict:
+    """A person's own hypothesis. The review agent checks it like any other."""
+    case = access(db, user, case_id, "edit")
+    idle(db, case_id)
+    if db.one("SELECT 1 FROM hypotheses WHERE case_id=? AND category=?", case_id, category):
+        raise Problem(409, "This cause is already on the case. A reviewer can revise it.")
+    ev = {e["line_no"]: e for e in db.all("SELECT * FROM events WHERE source_id=?", case["source_id"])}
+    missing = [n for n in lines if n not in ev]
+    if missing or not lines:
+        raise Problem(422, "These lines are not in the imported log: " + ", ".join(map(str, missing)) if missing else "Name at least one supporting line.")
+    try:
+        draft = Draft(category=category, statement=statement.strip(), supporting=sorted(set(lines)), confidence="low", uncertainty=uncertainty.strip())
+    except ValueError:
+        raise Problem(422, "The statement needs 10 to 600 characters, and the open question at least 5.") from None
+    known = {r["line_no"] for r in db.all("SELECT e.line_no FROM case_evidence ce JOIN events e ON e.id=ce.event_id WHERE ce.case_id=?", case_id)}
+    check = reviewer.run(ReviewInput(draft=draft, evidence=[to_line(ev[n]) for n in sorted(known | set(lines))]))
+    if any(o.code == "overclaim" for o in check.objections):
+        raise Problem(422, "The wording claims certainty. Logs alone cannot verify a root cause.")
+    # The catalogue cannot judge every human argument, so a doubt leaves it open for a reviewer.
+    status = "plausible" if check.verdict == "plausible" else "unresolved"
+    with db.tx() as con:
+        con.executemany("INSERT OR IGNORE INTO case_evidence(case_id,event_id,added_by,created) VALUES(?,?,?,?)", [(case_id, ev[n]["id"], user["name"], now()) for n in lines])
+        rnd = con.execute("SELECT COALESCE(MAX(round),0) r FROM searches WHERE case_id=?", (case_id,)).fetchone()["r"]
+        hid = save_draft(con, case_id, draft, rnd, user["name"])
+        vid = con.execute("SELECT id FROM hypothesis_versions WHERE hypothesis_id=?", (hid,)).fetchone()["id"]
+        con.execute("INSERT INTO reviews(version_id,reviewer,verdict,confidence_cap,comment,objections,created) VALUES(?,'review agent',?,?,'',?,?)",
+                    (vid, check.verdict, check.confidence_cap, json.dumps([o.model_dump() for o in check.objections]), now()))
+        con.execute("UPDATE hypotheses SET status=? WHERE id=?", (status, hid))
+        audit(con, case_id, user["name"], "hypothesis_proposed", hypothesis=category, lines=sorted(set(lines)))
+        if con.execute("SELECT 1 FROM reports WHERE case_id=?", (case_id,)).fetchone():
+            report.save(con, case_id)
+    return {"id": hid, "message": "Added. The review agent found it plausible." if status == "plausible" else "Added as unresolved. See the review agent's objections."}
+
+
 def _review(con, version_id, user, verdict, comment, objections, cap):
     con.execute("INSERT INTO reviews(version_id,reviewer,verdict,confidence_cap,comment,objections,created) VALUES(?,?,?,?,?,?,?)",
                 (version_id, user["name"], verdict, cap, comment[:1000], json.dumps([o.model_dump() for o in objections]), now()))

@@ -31,6 +31,7 @@ def judge(kept, gold):
     cites = [n for _, lines in kept for n in set(lines)]
     causes = set(gold["plausible_causes"])
     return {"kept": [c for c, _ in kept], "cited": len(cites), "cited_correct": sum(n in good for n in cites),
+            "relevant": len(good), "relevant_found": len(good & set(cites)),
             "unsupported": [c for c, _ in kept if c not in causes],
             "covered": bool(causes & {c for c, _ in kept}) if causes else None,
             "correct_silence": (not kept) if not causes else None}
@@ -43,6 +44,7 @@ def total(rows, system):
     cov = [r["covered"] for r in rs if r["covered"] is not None]
     quiet = [r["correct_silence"] for r in rs if r["correct_silence"] is not None]
     return {"explanations_presented": hyp, "evidence_precision": round(sum(r["cited_correct"] for r in rs) / cited, 3) if cited else None,
+            "evidence_recall": round(sum(r["relevant_found"] for r in rs) / sum(r["relevant"] for r in rs), 3),
             "unsupported_hypotheses": sum(len(r["unsupported"]) for r in rs), "cause_coverage": f"{sum(cov)}/{len(cov)}",
             "correct_when_no_cause": f"{sum(quiet)}/{len(quiet)}",
             "mean_seconds": round(sum(r["seconds"] for r in rs) / len(rs), 4), "model_calls": sum(r["calls"] for r in rs),

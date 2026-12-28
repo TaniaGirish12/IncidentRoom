@@ -224,3 +224,18 @@ def test_every_scenario_ends_with_valid_citations(ana):
         ana.post(f"/api/cases/{cid}/run")
         assert ana.case(cid)["run"]["status"] == "completed", path.stem
         citations_are_real(ana, cid)
+
+
+def test_people_can_propose_a_cause_when_agents_find_none(ana, vera):
+    cid = ana.open_case("S15")
+    ana.post(f"/api/cases/{cid}/run")
+    url = f"/api/cases/{cid}/hypotheses"
+    body = {"category": "resource_exhaustion", "statement": "The catalog service may have run out of a resource.", "uncertainty": "Its log is missing.", "lines": [3]}
+    assert vera.post(url, json=body).status_code == 404
+    assert ana.post(url, json={**body, "lines": [77]}).status_code == 422
+    assert ana.post(url, json={**body, "statement": "It is the verified root cause."}).status_code == 422
+    assert ana.post(url, json=body).status_code == 201
+    h = next(h for h in ana.case(cid)["hypotheses"] if h["category"] == "resource_exhaustion")
+    assert h["status"] == "unresolved" and h["versions"][0]["author"] == "ana" and h["versions"][0]["reviews"][0]["objections"]
+    assert ana.post(url, json=body).status_code == 409
+    assert "resource_exhaustion" in {x["category"] for x in citations_are_real(ana, cid)["unresolved"]}

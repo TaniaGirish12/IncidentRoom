@@ -122,8 +122,11 @@ async function caseView(my, id) {
   const linesBox = h("div");
   const drawLines = () => linesBox.replaceChildren(logList(c.evidence, { hits }));
 
+  const parse = (t) => { const parts = t.split(/[\s,]+/).filter(Boolean).map((p) => p.replace(/^L/i, "")); if (parts.some((p) => !/^\d+$/.test(p))) throw new Error("Write line numbers such as L12, L15."); return parts.map(Number); };
+  const propose = () => ask({ title: "Propose a cause", action: "Add hypothesis", intro: "The review agent checks your proposal in the same way as its own.",
+    fields: [field("Cause", h("select", { name: "category" }, me.causes.filter((x) => !c.hypotheses.some((y) => y.category === x.id)).map((x) => h("option", { value: x.id }, x.label)))), field("Statement", h("textarea", { name: "statement", required: true, minlength: 10, maxlength: 600 })), field("Supporting lines, such as L12, L15", h("input", { name: "lines", required: true })), field("What is still unknown", h("textarea", { name: "uncertainty", required: true, minlength: 5, maxlength: 600 }))],
+    submit: async (v) => { const r = await api(`/cases/${id}/hypotheses`, { method: "POST", json: { ...v, lines: parse(v.lines) } }); toast(r.message); await reload(); } });
   const decide = (x, action) => {
-    const parse = (t) => { const parts = t.split(/[\s,]+/).filter(Boolean).map((p) => p.replace(/^L/i, "")); if (parts.some((p) => !/^\d+$/.test(p))) throw new Error("Write line numbers such as L12, L15."); return parts.map(Number); };
     ask({ title: { accept: "Accept as the working explanation", reject: "Reject this hypothesis", revise: "Revise this hypothesis" }[action], action: { accept: "Accept", reject: "Reject and search again", revise: "Save revision" }[action],
       intro: { accept: "This records your judgement. It does not verify a root cause.", reject: "The agents will run searches they have not used on this case, and will not propose this cause again.", revise: "This saves a new version. Earlier versions stay in the record." }[action],
       fields: [action === "revise" && [field("Statement", h("textarea", { name: "statement", required: true, maxlength: 600, value: x.statement })), field("What is still unknown", h("textarea", { name: "uncertainty", required: true, maxlength: 600, value: x.uncertainty })), field("Confidence", h("select", { name: "confidence", value: x.confidence }, ["low", "medium", "high"].map((v) => h("option", { value: v, selected: v === x.confidence }, words(v)))))],
@@ -142,7 +145,8 @@ async function caseView(my, id) {
     hypotheses: () => {
       if (!c.run) return h("div", { class: "empty" }, h("h2", {}, "Not investigated yet"), h("p", { class: "muted" }, "The agents will gather evidence, propose competing causes and challenge each one."), c.can_edit && h("button", { class: "primary", onclick: act(`/cases/${id}/run`, { method: "POST" }, "Investigation started.") }, "Start investigation"));
       const order = ["accepted", "plausible", "unresolved", "proposed", "rejected"], hs = [...c.hypotheses].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
-      return h("div", { class: "stack" }, h("p", { class: "small muted" }, "These are possible explanations, not verified root causes. Only a reviewer can accept, revise or reject them."), hs.length ? hs.map(hyp) : !active() && h("p", {}, "The evidence does not support any specific cause. Collect the missing logs, or attach more lines."));
+      return h("div", { class: "stack" }, h("p", { class: "small muted" }, "These are possible explanations, not verified root causes. Only a reviewer can accept, revise or reject them."), hs.length ? hs.map(hyp) : !active() && h("p", {}, "The evidence does not support any specific cause. Collect the missing logs, or propose a cause yourself."),
+        c.can_edit && h("div", {}, h("button", { disabled: busy(), onclick: propose }, "Propose a cause")));
     },
     evidence: () => {
       const box = h("div", { class: "stack" }); let n = 0;

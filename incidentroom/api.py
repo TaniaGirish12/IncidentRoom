@@ -14,8 +14,10 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__, config, report, service
+from .contracts import Category
 from .db import DB, audit, now
 from .ingest import ImportRefused, import_log
+from .knowledge import CATEGORIES
 from .orchestrator import Orchestrator, RunConflict, usage
 from .providers import make
 from .sanitize import clean
@@ -72,6 +74,13 @@ class DecisionBody(BaseModel):
     uncertainty: str | None = Field(default=None, max_length=600)
     confidence: Literal["low", "medium", "high"] | None = None
     lines: list[int] | None = Field(default=None, max_length=60)
+
+
+class ProposalBody(BaseModel):
+    category: Category
+    statement: str = Field(max_length=600)
+    uncertainty: str = Field(max_length=600)
+    lines: list[int] = Field(max_length=60)
 
 
 class EvidenceBody(BaseModel):
@@ -156,7 +165,8 @@ def create_app(settings=None, provider_factory=make) -> FastAPI:
     @app.get("/api/me")
     def whoami(user: Me):
         return {**user, "provider": s.provider, "model": s.gemini_model if s.provider == "gemini" else None, "gemini_ready": bool(s.gemini_api_key), "version": __version__,
-                "limits": {"bytes": s.max_upload_bytes, "lines": s.max_lines}, "samples": [{"id": k, "label": v[0]} for k, v in SAMPLES.items()]}
+                "limits": {"bytes": s.max_upload_bytes, "lines": s.max_lines}, "samples": [{"id": k, "label": v[0]} for k, v in SAMPLES.items()],
+                "causes": [{"id": k, "label": c.label} for k, c in CATEGORIES.items()]}
 
     # ---- logs ---------------------------------------------------------
     @app.post("/api/sources", status_code=201)
@@ -308,6 +318,10 @@ def create_app(settings=None, provider_factory=make) -> FastAPI:
     def attach(user: Me, case_id: int, body: EvidenceBody):
         service.attach(db, user, case_id, body.line_no, body.note)
         return {"ok": True}
+
+    @app.post("/api/cases/{case_id}/hypotheses", status_code=201)
+    def propose(user: Me, case_id: int, body: ProposalBody):
+        return service.propose(db, user, case_id, **body.model_dump())
 
     @app.post("/api/hypotheses/{hyp_id}/decision")
     def decision(user: Me, hyp_id: int, body: DecisionBody):

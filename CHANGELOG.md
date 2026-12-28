@@ -1,5 +1,11 @@
 # Change log
 
+## v1.0 (28 December 2026)
+- People can propose their own hypotheses, with the same review checks.
+- Evaluation report with all failures, evidence recall, architecture and backlog.
+- **Not included:** measured Gemini results, independent scenario review and usability review. They are open issues.
+- Reproduce: `python -m pytest -q`, `python eval/run_detector.py`, `python eval/run_workflow.py`.
+
 ## v0.2 (28 December 2026)
 - Complete workflow: import, triage, evidence, hypotheses, review, feedback loop, report.
 - Web workspace with roles, case sharing, notes, simulated remediation, audit and dashboard.
