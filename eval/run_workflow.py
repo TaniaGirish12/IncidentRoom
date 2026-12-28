@@ -55,7 +55,9 @@ def total(rows, system):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--provider", choices=["offline", "gemini"], default="offline")
+    ap.add_argument("--set", choices=["main", "service"], default="main", help="main: the 15 scenarios; service: 8 about unrelated services")
     args = ap.parse_args()
+    folder, prefix = {"main": ("scenarios", "workflow"), "service": ("scenarios_service", "service")}[args.set]
     settings = replace(config.load(), provider=args.provider, background=False, demo_fail_step="")
     if args.provider == "gemini" and not settings.gemini_api_key:
         sys.exit("Set GEMINI_API_KEY in .env first.")
@@ -65,7 +67,7 @@ def main():
         db = DB(settings.data_dir)
         orch = Orchestrator(db, settings)
         user = create_user(db, "evaluator", "analyst", "evaluation-only")
-        for path in sorted((ROOT / "eval/scenarios").glob("S*.json")):
+        for path in sorted((ROOT / "eval" / folder).glob("*.json")):
             gold = json.loads(path.read_text())
             tz = "UTC"
             sid = import_log(db, settings, name=path.stem + ".log", data=path.with_suffix(".log").read_bytes(), tz_name=tz, user=user)
@@ -111,11 +113,11 @@ def main():
     parts = {"all": rows, "dev": [r for r in rows if r["split"] == "dev"], "heldout": [r for r in rows if r["split"] == "heldout"]}
     acc = lambda cs: {"correct": sum(c["correct"] for c in cs), "n": len(cs), "accuracy": round(sum(c["correct"] for c in cs) / len(cs), 3)}  # noqa: E731
     result = {"provider": args.provider, "model": settings.gemini_model if args.provider == "gemini" else None,
-              "summary": {k: {s: total(v, s) for s in ("single_agent", "workflow")} for k, v in parts.items()},
+              "summary": {k: {s: total(v, s) for s in ("single_agent", "workflow")} for k, v in parts.items() if v},
               "review_accuracy": {"all": acc(claims), "heldout": acc([c for c in claims if c["split"] == "heldout"]),
                                   "supported_claims": acc([c for c in claims if c["expected"] == "supported"]), "unsupported_claims": acc([c for c in claims if c["expected"] == "unsupported"])},
               "review_errors": [c for c in claims if not c["correct"]], "scenarios": rows}
-    out = ROOT / f"eval/results/workflow_{args.provider}.json"
+    out = ROOT / f"eval/results/{prefix}_{args.provider}.json"
     out.write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: result[k] for k in ("summary", "review_accuracy", "review_errors")}, indent=1))
     for r in rows:

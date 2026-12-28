@@ -1,0 +1,38 @@
+{
+ "id": "U04",
+ "title": "Unexplained errors beside a clear but unrelated fault",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": "ticket-api #1",
+ "plausible_causes": [],
+ "supporting_lines": [],
+ "contradicting_lines": [],
+ "misleading_lines": [
+  2,
+  5
+ ],
+ "note": "The only named fault is in a video job. Nothing explains the ticket errors.",
+ "claims": [
+  {
+   "id": "U04-wrong",
+   "category": "resource_exhaustion",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2,
+    5
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "U04-invented-line",
+   "category": "resource_exhaustion",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

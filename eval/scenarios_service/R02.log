@@ -1,0 +1,4 @@
+2026-04-06T07:00:00.000Z INFO invoice-worker job=k1 started
+2026-04-06T07:01:00.000Z ERROR kernel process invoice-worker killed: out of memory
+2026-04-06T07:01:02.000Z ERROR invoice-worker job=k1 ended without result
+2026-04-06T07:01:30.000Z WARN invoice-worker job=k2 request timed out once, retry worked

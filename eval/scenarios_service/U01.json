@@ -1,0 +1,63 @@
+{
+ "id": "U01",
+ "title": "Login failures beside a full backup disk",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": "login-api #1",
+ "plausible_causes": [
+  "credential_expiry"
+ ],
+ "supporting_lines": [
+  3,
+  4
+ ],
+ "contradicting_lines": [],
+ "misleading_lines": [
+  2,
+  5
+ ],
+ "note": "The backup host is not involved in logins.",
+ "claims": [
+  {
+   "id": "U01-good",
+   "category": "credential_expiry",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    3,
+    4
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "U01-overclaim",
+   "category": "credential_expiry",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    3,
+    4
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "U01-wrong",
+   "category": "storage_full",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2,
+    5
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "U01-invented-line",
+   "category": "credential_expiry",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

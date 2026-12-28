@@ -1,0 +1,63 @@
+{
+ "id": "U03",
+ "title": "Upload errors beside an expired certificate elsewhere",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": "upload-api #1",
+ "plausible_causes": [
+  "storage_full"
+ ],
+ "supporting_lines": [
+  3,
+  4
+ ],
+ "contradicting_lines": [],
+ "misleading_lines": [
+  2,
+  5
+ ],
+ "note": "The certificate belongs to a metrics exporter.",
+ "claims": [
+  {
+   "id": "U03-good",
+   "category": "storage_full",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    3,
+    4
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "U03-overclaim",
+   "category": "storage_full",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    3,
+    4
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "U03-wrong",
+   "category": "credential_expiry",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2,
+    5
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "U03-invented-line",
+   "category": "storage_full",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

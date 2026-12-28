@@ -1,0 +1,4 @@
+2026-04-07T13:00:00.000Z INFO order-api req=r70 order saved
+2026-04-07T13:01:00.000Z ERROR pg-main req=r77 deadlock detected, transaction 9 rolled back
+2026-04-07T13:01:01.000Z ERROR order-api req=r77 order not saved
+2026-04-07T13:01:20.000Z WARN order-api req=r78 request timed out once, retry worked

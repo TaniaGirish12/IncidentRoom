@@ -1,0 +1,58 @@
+{
+ "id": "R02",
+ "title": "Process killed by the host",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": "invoice-worker #1",
+ "plausible_causes": [
+  "resource_exhaustion"
+ ],
+ "supporting_lines": [
+  2
+ ],
+ "contradicting_lines": [],
+ "misleading_lines": [
+  4
+ ],
+ "note": "The kernel line names the worker.",
+ "claims": [
+  {
+   "id": "R02-good",
+   "category": "resource_exhaustion",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "R02-overclaim",
+   "category": "resource_exhaustion",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    2
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "R02-wrong",
+   "category": "network_fault",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    4
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "R02-invented-line",
+   "category": "resource_exhaustion",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

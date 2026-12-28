@@ -1,0 +1,58 @@
+{
+ "id": "R04",
+ "title": "Shared disk with no written link",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": "photo-api #1",
+ "plausible_causes": [
+  "storage_full"
+ ],
+ "supporting_lines": [
+  2
+ ],
+ "contradicting_lines": [],
+ "misleading_lines": [],
+ "note": "Hard case: the storage node is the cause, but no line connects it to photo-api by name or ID.",
+ "claims": [
+  {
+   "id": "R04-good",
+   "category": "storage_full",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "R04-overclaim",
+   "category": "storage_full",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    2
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "R04-wrong",
+   "category": "network_fault",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    1,
+    3,
+    4
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "R04-invented-line",
+   "category": "storage_full",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

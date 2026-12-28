@@ -1,0 +1,5 @@
+2026-04-03T09:00:00.000Z INFO upload-api req=u1 file stored
+2026-04-03T09:00:20.000Z ERROR metrics-exporter TLS handshake with grafana failed: certificate has expired
+2026-04-03T09:01:00.000Z ERROR upload-api req=u2 write failed: No space left on device /data
+2026-04-03T09:01:05.000Z ERROR upload-api req=u3 write failed: No space left on device /data
+2026-04-03T09:01:20.000Z ERROR metrics-exporter TLS handshake with grafana failed: certificate has expired

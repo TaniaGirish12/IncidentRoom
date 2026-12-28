@@ -1,0 +1,58 @@
+{
+ "id": "R03",
+ "title": "Database fault linked by a request ID",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": "order-api #1",
+ "plausible_causes": [
+  "database_contention"
+ ],
+ "supporting_lines": [
+  2
+ ],
+ "contradicting_lines": [],
+ "misleading_lines": [
+  4
+ ],
+ "note": "Neither service names the other. They share request r77.",
+ "claims": [
+  {
+   "id": "R03-good",
+   "category": "database_contention",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "R03-overclaim",
+   "category": "database_contention",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    2
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "R03-wrong",
+   "category": "network_fault",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    4
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "R03-invented-line",
+   "category": "database_contention",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

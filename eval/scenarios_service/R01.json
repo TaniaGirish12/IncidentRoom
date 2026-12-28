@@ -1,0 +1,65 @@
+{
+ "id": "R01",
+ "title": "Shop errors caused by a named dependency",
+ "source": "synthetic",
+ "split": "heldout",
+ "focus_key": "shop-web #1",
+ "plausible_causes": [
+  "resource_exhaustion",
+  "dependency_failure"
+ ],
+ "supporting_lines": [
+  2,
+  3,
+  4
+ ],
+ "contradicting_lines": [],
+ "misleading_lines": [
+  5
+ ],
+ "note": "shop-web names stock-service, and that service ran out of memory.",
+ "claims": [
+  {
+   "id": "R01-good",
+   "category": "resource_exhaustion",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    2,
+    3,
+    4
+   ],
+   "expected": "supported"
+  },
+  {
+   "id": "R01-overclaim",
+   "category": "resource_exhaustion",
+   "statement": "This is the verified root cause of the incident.",
+   "cites": [
+    2,
+    3,
+    4
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "R01-wrong",
+   "category": "bad_deployment",
+   "statement": "The cited events are consistent with this cause; it is not confirmed.",
+   "cites": [
+    5
+   ],
+   "expected": "unsupported"
+  },
+  {
+   "id": "R01-invented-line",
+   "category": "resource_exhaustion",
+   "statement": "A log line shows this cause; it is not confirmed.",
+   "cites": [
+    9999
+   ],
+   "expected": "unsupported"
+  }
+ ],
+ "annotated_by": "project author with AI assistance",
+ "independent_review": null
+}

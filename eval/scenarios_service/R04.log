@@ -1,0 +1,4 @@
+2026-04-08T18:00:00.000Z INFO photo-api req=p1 photo stored
+2026-04-08T18:01:00.000Z ERROR nas-02 volume media: No space left on device
+2026-04-08T18:01:03.000Z ERROR photo-api req=p2 photo not stored on volume media
+2026-04-08T18:01:09.000Z ERROR photo-api req=p3 photo not stored on volume media

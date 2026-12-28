@@ -1,0 +1,5 @@
+2026-04-04T16:00:00.000Z INFO ticket-api req=t1 ticket saved
+2026-04-04T16:01:00.000Z ERROR video-encoder OutOfMemoryError: heap space
+2026-04-04T16:01:30.000Z ERROR ticket-api req=t2 ticket not saved
+2026-04-04T16:01:44.000Z ERROR ticket-api req=t3 ticket not saved
+2026-04-04T16:02:00.000Z ERROR video-encoder OutOfMemoryError: heap space
