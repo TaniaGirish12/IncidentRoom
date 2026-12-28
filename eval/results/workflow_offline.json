@@ -4,26 +4,30 @@
  "summary": {
   "all": {
    "single_agent": {
+    "scored": 15,
+    "provider_failures": 0,
     "explanations_presented": 22,
     "evidence_precision": 0.857,
     "evidence_recall": 0.651,
     "unsupported_hypotheses": 6,
     "cause_coverage": "12/13",
     "correct_when_no_cause": "1/2",
-    "mean_seconds": 0.0007,
+    "mean_seconds": 0.0003,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
     "estimated_prompt_tokens_if_sent_to_a_model": 9910
    },
    "workflow": {
+    "scored": 15,
+    "provider_failures": 0,
     "explanations_presented": 14,
     "evidence_precision": 0.979,
     "evidence_recall": 0.73,
     "unsupported_hypotheses": 0,
     "cause_coverage": "13/13",
     "correct_when_no_cause": "2/2",
-    "mean_seconds": 0.0591,
+    "mean_seconds": 0.033,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
@@ -32,26 +36,30 @@
   },
   "dev": {
    "single_agent": {
+    "scored": 5,
+    "provider_failures": 0,
     "explanations_presented": 7,
     "evidence_precision": 0.714,
     "evidence_recall": 0.45,
     "unsupported_hypotheses": 1,
     "cause_coverage": "4/5",
     "correct_when_no_cause": "0/0",
-    "mean_seconds": 0.0005,
+    "mean_seconds": 0.0002,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
     "estimated_prompt_tokens_if_sent_to_a_model": 2362
    },
    "workflow": {
+    "scored": 5,
+    "provider_failures": 0,
     "explanations_presented": 5,
     "evidence_precision": 0.923,
     "evidence_recall": 0.6,
     "unsupported_hypotheses": 0,
     "cause_coverage": "5/5",
     "correct_when_no_cause": "0/0",
-    "mean_seconds": 0.0646,
+    "mean_seconds": 0.0322,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
@@ -60,26 +68,30 @@
   },
   "heldout": {
    "single_agent": {
+    "scored": 10,
+    "provider_failures": 0,
     "explanations_presented": 15,
     "evidence_precision": 0.893,
     "evidence_recall": 0.744,
     "unsupported_hypotheses": 5,
     "cause_coverage": "8/8",
     "correct_when_no_cause": "1/2",
-    "mean_seconds": 0.0008,
+    "mean_seconds": 0.0004,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
     "estimated_prompt_tokens_if_sent_to_a_model": 7548
    },
    "workflow": {
+    "scored": 10,
+    "provider_failures": 0,
     "explanations_presented": 9,
     "evidence_precision": 1.0,
     "evidence_recall": 0.791,
     "unsupported_hypotheses": 0,
     "cause_coverage": "8/8",
     "correct_when_no_cause": "2/2",
-    "mean_seconds": 0.0564,
+    "mean_seconds": 0.0334,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
@@ -121,6 +133,7 @@
     "network_fault"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "write_pipeline_failure",
@@ -134,7 +147,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00038,
+    "seconds": 0.0002,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -157,7 +170,7 @@
      "network_fault"
     ],
     "rejected": [],
-    "seconds": 0.066,
+    "seconds": 0.045,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -173,6 +186,7 @@
     "metadata_inconsistency"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "metadata_inconsistency"
@@ -185,7 +199,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00143,
+    "seconds": 0.00065,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -206,7 +220,7 @@
     "error": null,
     "unresolved": [],
     "rejected": [],
-    "seconds": 0.056,
+    "seconds": 0.021,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -222,6 +236,7 @@
     "metadata_inconsistency"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "metadata_inconsistency"
@@ -234,7 +249,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00115,
+    "seconds": 0.00075,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -255,7 +270,7 @@
     "error": null,
     "unresolved": [],
     "rejected": [],
-    "seconds": 0.038,
+    "seconds": 0.021,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -269,6 +284,7 @@
    "source": "LogHub HDFS_v1",
    "plausible_causes": [],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [],
     "cited": 0,
@@ -279,7 +295,7 @@
     "covered": null,
     "correct_silence": true,
     "error": null,
-    "seconds": 0.00022,
+    "seconds": 0.00011,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -298,7 +314,7 @@
     "error": null,
     "unresolved": [],
     "rejected": [],
-    "seconds": 0.064,
+    "seconds": 0.04,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -315,6 +331,7 @@
     "network_fault"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "read_serving_failure",
@@ -328,7 +345,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00318,
+    "seconds": 0.00139,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -351,7 +368,7 @@
      "network_fault"
     ],
     "rejected": [],
-    "seconds": 0.101,
+    "seconds": 0.055,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -368,6 +385,7 @@
     "read_serving_failure"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "read_serving_failure",
@@ -384,7 +402,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.0019,
+    "seconds": 0.0008,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -408,7 +426,7 @@
      "network_fault"
     ],
     "rejected": [],
-    "seconds": 0.091,
+    "seconds": 0.074,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -425,6 +443,7 @@
     "dependency_failure"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "resource_exhaustion",
@@ -438,7 +457,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00039,
+    "seconds": 0.00016,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -461,7 +480,7 @@
      "dependency_failure"
     ],
     "rejected": [],
-    "seconds": 0.08,
+    "seconds": 0.043,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -477,6 +496,7 @@
     "credential_expiry"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "storage_full",
@@ -492,7 +512,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00025,
+    "seconds": 0.00015,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -515,7 +535,7 @@
     "rejected": [
      "storage_full"
     ],
-    "seconds": 0.054,
+    "seconds": 0.03,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -531,6 +551,7 @@
     "database_contention"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "database_contention"
@@ -543,7 +564,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00021,
+    "seconds": 0.00011,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -566,7 +587,7 @@
     "rejected": [
      "network_fault"
     ],
-    "seconds": 0.047,
+    "seconds": 0.028,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -582,6 +603,7 @@
     "bad_deployment"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "bad_deployment"
@@ -594,7 +616,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00022,
+    "seconds": 0.00013,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -615,7 +637,7 @@
     "error": null,
     "unresolved": [],
     "rejected": [],
-    "seconds": 0.028,
+    "seconds": 0.017,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -631,6 +653,7 @@
     "resource_exhaustion"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "resource_exhaustion"
@@ -643,7 +666,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00015,
+    "seconds": 0.0001,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -664,7 +687,7 @@
     "error": null,
     "unresolved": [],
     "rejected": [],
-    "seconds": 0.025,
+    "seconds": 0.013,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -680,6 +703,7 @@
     "operator_or_planned_action"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "dependency_failure"
@@ -694,7 +718,7 @@
     "covered": false,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00011,
+    "seconds": 7e-05,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -717,7 +741,7 @@
     "rejected": [
      "dependency_failure"
     ],
-    "seconds": 0.074,
+    "seconds": 0.024,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -733,6 +757,7 @@
     "dependency_failure"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "dependency_failure",
@@ -748,7 +773,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00022,
+    "seconds": 0.00013,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -771,7 +796,7 @@
     "rejected": [
      "bad_deployment"
     ],
-    "seconds": 0.05,
+    "seconds": 0.025,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -787,6 +812,7 @@
     "clock_skew"
    ],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "clock_skew",
@@ -802,7 +828,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00015,
+    "seconds": 9e-05,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -825,7 +851,7 @@
     "rejected": [
      "credential_expiry"
     ],
-    "seconds": 0.047,
+    "seconds": 0.025,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -839,6 +865,7 @@
    "source": "synthetic",
    "plausible_causes": [],
    "triage_missed_the_sequence": false,
+   "rerun_after_provider_failure": false,
    "single_agent": {
     "kept": [
      "dependency_failure"
@@ -853,7 +880,7 @@
     "covered": null,
     "correct_silence": false,
     "error": null,
-    "seconds": 9e-05,
+    "seconds": 5e-05,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -874,7 +901,7 @@
      "dependency_failure"
     ],
     "rejected": [],
-    "seconds": 0.066,
+    "seconds": 0.034,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,

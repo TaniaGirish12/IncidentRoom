@@ -1,6 +1,6 @@
 # Evaluation report
 
-28 December 2026, v1.0. Raw results: [detector.json](../eval/results/detector.json), [workflow_offline_v1.0.json](../eval/results/workflow_offline_v1.0.json). Sections 1 to 5 describe v1.0 and are unchanged. Section 6 covers the later fix for S08.
+28 December 2026, v1.0. Raw results: [detector.json](../eval/results/detector.json), [workflow_offline_v1.0.json](../eval/results/workflow_offline_v1.0.json). Sections 1 to 5 describe v1.0 and are unchanged. Section 6 covers the later fix for S08 and section 7 the live Gemini run.
 
 ## Targets set in the proposal
 
@@ -13,7 +13,7 @@
 | Review accuracy | ≥ 0.80 | 0.982 (55 of 56 claims) | Yes, offline |
 | Citation validity | 100% | Every line shown matched the original in all 15 scenarios | Yes |
 | Journeys | 5 of 5 | 5 of 5 | Yes |
-| Cost per incident | ≤ USD 0.05 | Free offline. **Gemini not measured** | Open |
+| Cost per incident | ≤ USD 0.05 | Gemini: 0.002 on average, 0.007 at most (section 7) | Yes |
 | Usability | At least 3 people | **Not done** | Open |
 
 ## 1. Anomaly detection
@@ -65,7 +65,7 @@ Each scenario has planted claims: a good one, one worded as certain, a wrong cau
 ## 4. Threats to validity
 
 1. **Same author.** The rules, scenarios and key come from one author working with an AI assistant. Committing the key first stops later adjustment to results. It does not stop shared assumptions, so these scores are probably optimistic. [Issue 2](https://github.com/TaniaGirish12/IncidentRoom/issues/2) asks for an independent review.
-2. **No model results.** Everything in section 2 uses offline rules. Gemini may do better or worse. [Issue 1](https://github.com/TaniaGirish12/IncidentRoom/issues/1).
+2. **Offline rules.** Everything in section 2 uses them. Section 7 has the model results.
 3. **Small sample.** Fifteen scenarios cannot support statistical claims.
 4. **Labels are not causes.** LogHub labels support section 1 only. The causes in section 2 are our judgement.
 
@@ -104,6 +104,33 @@ The J2 test found a real defect: simulating a remediation crashed. A walk throug
 
 **Limits.** The same author wrote these scenarios with the intended fix in mind, and eight is few. The prefix rule can also link services that only share a first word. Raw results: [before](../eval/results/service_offline_before.json), [after](../eval/results/service_offline.json).
 
+## 7. Live Gemini run
+
+Model `gemini-3.5-flash-lite`, free tier, 28 December 2026, with the reviewer from section 6. Both systems use the same model. [Results](../eval/results/workflow_gemini.json).
+
+| 15 scenarios | Single agent | Workflow |
+|---|---|---|
+| Causes presented | 18 | 13 |
+| Unsupported causes | 6 | **0** |
+| Evidence precision | 0.787 | **0.895** |
+| Evidence recall | 0.651 | **0.810** |
+| A plausible cause found | 11 of 13 | **13 of 13** |
+| Silent when no cause is supported | 2 of 2 | 2 of 2 |
+| Mean time, without rate-limit waits | **5.7 s** | 9.9 s |
+| Model calls, retries included | **24** | 58 |
+| Tokens | **20,751** | 70,088 |
+| Cost at list price, all 15 | **USD 0.011** | USD 0.034 |
+
+**Trade-off.** The workflow costs about three times as much and takes nearly twice as long. In return it presented no unsupported cause and found more of the relevant lines.
+
+**First attempt, not usable.** The free tier allows 15 requests per minute. The client gave up after about six seconds, so provider failures hit four scenarios: S09, S10, S14 and S15. The script also scored those failures as deliberate silence, which even made S15 look correct. We changed three things:
+
+1. The client now waits as long as Google asks, up to 65 seconds. For a longer wait it stops with a clear message, and the run can be resumed.
+2. The evaluation no longer scores a provider failure as an answer.
+3. We re-ran both systems on those four scenarios only and kept the other eleven results. The [first attempt](../eval/results/workflow_gemini_first_attempt.json) is published as it was.
+
+**Limits.** Each scenario ran once, and a model can answer differently next time. The review step combines fixed rules with a model critique, and we did not measure what each part adds. S08 prompted the reviewer fix, so its result is not independent. The time figures include short retries when Google's servers were busy. The eight scenarios of section 6 were not run with Gemini.
+
 ## Reproduce
 
 ```bash
@@ -113,4 +140,4 @@ The J2 test found a real defect: simulating a remediation crashed. A walk throug
 .venv/bin/python eval/run_workflow.py --set service
 ```
 
-With a key in `.env`, add `--provider gemini` to either of the last two commands. This costs money.
+With a key in `.env`, add `--provider gemini` to either of the last two commands. This can cost money. Add `--retry-failed` to re-run only scenarios that an outage interrupted.

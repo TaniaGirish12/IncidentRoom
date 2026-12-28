@@ -91,12 +91,25 @@ def critique_prompt(items: list[ReviewInput]) -> str:
             f"If you find no problem, set has_problem to false and problem to an empty string.\n<claims>\n{claims}\n</claims>\n\n{render(items[0].evidence)}")
 
 
+def retry_delay(response) -> float | None:
+    """Seconds Google asks us to wait after a 429, if it says so."""
+    try:
+        for d in response.json()["error"]["details"]:
+            if d.get("@type", "").endswith("RetryInfo"):
+                return float(d["retryDelay"].rstrip("s"))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return None
+
+
 class Gemini:
     URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
     MAX_OUT = 3000
+    MAX_WAIT = 65  # the free tier limits requests per minute
 
     def __init__(self, settings, client: httpx.Client | None = None, sleep=time.sleep):
         self.s, self.name, self.calls, self.sleep = settings, f"gemini:{settings.gemini_model}", [], sleep
+        self.waited = 0.0
         self.client = client or httpx.Client(timeout=60)
 
     def cost(self, tin: int, tout: int) -> float:
@@ -133,8 +146,15 @@ class Gemini:
             if code not in (0, 429, 500, 502, 503, 504):
                 hint = " Check GEMINI_API_KEY and GEMINI_MODEL." if code in (400, 401, 403, 404) else ""
                 raise ProviderError(f"Gemini refused the request ({reason}).{hint}")
+            wait = 2 ** attempt * 2
+            if code == 429:
+                asked = retry_delay(r)
+                if asked is not None and asked > self.MAX_WAIT:
+                    raise ProviderError("The Gemini quota is used up for now. Resume later, or continue offline.")
+                wait = max(wait, (asked or 0) + 1)
             if attempt < 2:
-                self.sleep(2 ** attempt * 2)
+                self.waited += wait
+                self.sleep(wait)
         raise ProviderError(f"Gemini did not answer after 3 attempts ({reason}).")
 
     def _ask(self, agent, prompt, schema, contract, guard):

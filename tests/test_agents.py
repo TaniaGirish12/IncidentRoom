@@ -161,3 +161,21 @@ def test_services_the_log_connects_do_count(texts):
 def test_a_name_inside_another_name_is_not_a_link():
     ev = [line(1, "No space left on device", service="db"), line(2, "xdb-tool failed", service="pay-api")]
     assert reviewer.linked_services(["pay-api"], ev) == {"pay-api"}
+
+
+def limited(delay):
+    return httpx.Response(429, json={"error": {"details": [{"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": delay}]}})
+
+
+def test_rate_limit_waits_as_long_as_google_asks():
+    g, _ = gemini([limited("55s"), reply(GOOD)])
+    naps = []
+    g.sleep = naps.append
+    assert g.hypothesize(INP).hypotheses and naps == [56]
+
+
+def test_long_quota_wait_stops_at_once():
+    g, seen = gemini([limited("7200s")])
+    with pytest.raises(ProviderError, match="quota"):
+        g.hypothesize(INP)
+    assert len(seen) == 1

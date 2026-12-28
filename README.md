@@ -61,8 +61,10 @@ Contracts, data flow and design decisions are in [docs/architecture.md](docs/arc
 | Unsupported causes presented, 15 scenarios (v1.0) | 6 of 22 (single agent) | **1 of 15** |
 | Evidence precision / recall, 15 scenarios (v1.0) | 0.857 / 0.651 | **0.939 / 0.730** |
 | Unsupported causes presented, 8 new scenarios about unrelated services | 4 of 12 (v1.0 reviewer) | **0 of 7** (current reviewer) |
+| **Gemini:** unsupported causes presented, 15 scenarios | 6 of 18 (single agent) | **0 of 13** |
+| **Gemini:** evidence precision / recall, 15 scenarios | 0.787 / 0.651 | **0.895 / 0.810** |
 
-**Read these with care.** The scenario results use the offline rules, and one author wrote both the rules and the scenarios. They show what review adds to the same drafts. They do not predict quality on unfamiliar incidents or with Gemini. Method, failures and missing evidence are in [docs/evaluation.md](docs/evaluation.md).
+**Read these with care.** One author wrote the rules and the scenarios, and Gemini was run once per scenario. Rows without "Gemini" use the offline rules. The results show what review adds to a single agent. They do not predict quality on unfamiliar incidents. Method, failures and missing evidence are in [docs/evaluation.md](docs/evaluation.md).
 
 ## Tests
 
@@ -79,11 +81,11 @@ The tests cover the parser, each agent, the Gemini client (with simulated replie
 
 Offline mode is free. The defaults allow 12 model calls, 60,000 tokens and USD 0.05 per case. The limit is checked before each call, and failed calls are recorded.
 
-With `gemini-3.5-flash-lite` (USD 0.30 per million input tokens and 2.50 per million output tokens, read on 28 December 2026), we **estimate** about USD 0.01 per incident. This is not measured yet ([issue 1](https://github.com/TaniaGirish12/IncidentRoom/issues/1)).
+With `gemini-3.5-flash-lite` (USD 0.30 per million input tokens and 2.50 per million output tokens, read on 28 December 2026), the 15 test incidents cost USD 0.002 each on average and 0.007 at most, at list prices. The free tier allows 15 requests per minute, so the app sometimes waits up to a minute.
 
 ## Known limitations
 
-- **No live Gemini run yet.** The client is tested only against simulated replies.
+- **Few Gemini measurements.** It was measured on 15 scenarios, once each. Its answers can differ between runs.
 - **A real cause can stay unresolved.** If no log line links the faulty service to the affected one, the reviewer keeps the cause as unresolved and a person must decide.
 - **The cause catalogue has 12 entries.** Offline mode recognises only wording it knows.
 - **Injection detection uses patterns.** A new phrasing can pass the filter. Schema checks, line checks and the absence of any command execution limit the damage.
@@ -92,7 +94,7 @@ With `gemini-3.5-flash-lite` (USD 0.30 per million input tokens and 2.50 per mil
 
 ## Next version
 
-1. Measure Gemini and complete the independent reviews ([1](https://github.com/TaniaGirish12/IncidentRoom/issues/1), [2](https://github.com/TaniaGirish12/IncidentRoom/issues/2), [3](https://github.com/TaniaGirish12/IncidentRoom/issues/3)).
+1. Complete the independent reviews ([2](https://github.com/TaniaGirish12/IncidentRoom/issues/2), [3](https://github.com/TaniaGirish12/IncidentRoom/issues/3)).
 2. Improve precision on unseen patterns ([5](https://github.com/TaniaGirish12/IncidentRoom/issues/5)).
 
 ## Project records

@@ -1,6 +1,9 @@
 # Change log
 
 ## Unreleased
+- Measured results with Gemini (issue 1).
+- The Gemini client waits as long as a rate limit asks, and reports a used-up quota clearly.
+- The evaluation no longer scores a provider failure as an answer.
 - The reviewer no longer accepts a fault in a service that the log does not link to the affected one (issue 4).
 - Eight new scenarios: `python eval/run_workflow.py --set service`.
 

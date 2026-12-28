@@ -38,13 +38,15 @@ def judge(kept, gold):
 
 
 def total(rows, system):
-    rs = [r[system] for r in rows]
+    rs = [r[system] for r in rows if not r[system]["error"]]  # an outage is not an answer
+    if not rs:
+        return {"scored": 0}
     cited = sum(r["cited"] for r in rs)
     hyp = sum(len(r["kept"]) for r in rs)
     cov = [r["covered"] for r in rs if r["covered"] is not None]
     quiet = [r["correct_silence"] for r in rs if r["correct_silence"] is not None]
-    return {"explanations_presented": hyp, "evidence_precision": round(sum(r["cited_correct"] for r in rs) / cited, 3) if cited else None,
-            "evidence_recall": round(sum(r["relevant_found"] for r in rs) / sum(r["relevant"] for r in rs), 3),
+    return {"scored": len(rs), "provider_failures": len(rows) - len(rs), "explanations_presented": hyp, "evidence_precision": round(sum(r["cited_correct"] for r in rs) / cited, 3) if cited else None,
+            "evidence_recall": round(sum(r["relevant_found"] for r in rs) / max(1, sum(r["relevant"] for r in rs)), 3),
             "unsupported_hypotheses": sum(len(r["unsupported"]) for r in rs), "cause_coverage": f"{sum(cov)}/{len(cov)}",
             "correct_when_no_cause": f"{sum(quiet)}/{len(quiet)}",
             "mean_seconds": round(sum(r["seconds"] for r in rs) / len(rs), 4), "model_calls": sum(r["calls"] for r in rs),
@@ -56,16 +58,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--provider", choices=["offline", "gemini"], default="offline")
     ap.add_argument("--set", choices=["main", "service"], default="main", help="main: the 15 scenarios; service: 8 about unrelated services")
+    ap.add_argument("--retry-failed", action="store_true", help="keep the saved results and re-run only scenarios that a provider failure interrupted")
     args = ap.parse_args()
     folder, prefix = {"main": ("scenarios", "workflow"), "service": ("scenarios_service", "service")}[args.set]
     settings = replace(config.load(), provider=args.provider, background=False, demo_fail_step="")
     if args.provider == "gemini" and not settings.gemini_api_key:
         sys.exit("Set GEMINI_API_KEY in .env first.")
     rows, claims = [], []
+    out = ROOT / f"eval/results/{prefix}_{args.provider}.json"
+    old = json.loads(out.read_text()) if args.retry_failed else None
+    kept = {r["id"]: r for r in old["scenarios"] if not (r["single_agent"]["error"] or r["workflow"]["error"])} if old else {}
+    made = []
+
+    def factory(name, s):
+        made.append(providers.make(name, s))
+        return made[-1]
+
+    def waited():
+        return sum(getattr(p, "waited", 0) for p in made)
     with tempfile.TemporaryDirectory() as tmp:
         settings = replace(settings, data_dir=Path(tmp))
         db = DB(settings.data_dir)
-        orch = Orchestrator(db, settings)
+        orch = Orchestrator(db, settings, factory)
         user = create_user(db, "evaluator", "analyst", "evaluation-only")
         for path in sorted((ROOT / "eval" / folder).glob("*.json")):
             gold = json.loads(path.read_text())
@@ -76,10 +90,10 @@ def main():
             missed = gold["focus_key"] and gold["focus_key"] not in {s["key"] for s in flagged}
             seed = next((s for s in seqs if s["key"] == gold["focus_key"]), None) or (flagged or seqs)[0]
 
-            t0 = time.perf_counter()
+            t0, w0 = time.perf_counter(), waited()
             case = create_case(db, settings, user, sid, gold["title"], [seed["id"]])
-            run = orch.start(case, "evaluator")
-            seconds = time.perf_counter() - t0
+            run = orch.start(case, "evaluator", provider="offline" if gold["id"] in kept else None)
+            seconds = time.perf_counter() - t0 - (waited() - w0)
             status = db.one("SELECT * FROM runs WHERE id=?", run)
             u = db.one("SELECT SUM(provider LIKE 'gemini%') calls, SUM(tokens_in+tokens_out) tokens, SUM(cost_usd) usd FROM agent_messages WHERE case_id=?", case)
             est = db.one("SELECT SUM(LENGTH(input))/4 n FROM agent_messages WHERE case_id=? AND agent='hypothesis'", case)["n"] or 0
@@ -91,18 +105,20 @@ def main():
 
             focus = json.loads(db.one("SELECT output FROM agent_messages WHERE case_id=? AND agent='triage'", case)["output"])["focus_lines"]
             ev = {e["line_no"]: to_line(e) for e in db.all("SELECT * FROM events WHERE source_id=?", sid)}
-            single_provider = providers.make(args.provider, settings)
-            t0 = time.perf_counter()
+            single_provider = factory("offline" if gold["id"] in kept else args.provider, settings)
+            t0, w0 = time.perf_counter(), waited()
             inp = HypothesisInput(evidence=[ev[n] for n in focus])
             try:
                 drafts, err = single_provider.hypothesize(inp).hypotheses, None
             except providers.ProviderError as exc:
                 drafts, err = [], str(exc)
             single = judge([(d.category, d.supporting) for d in drafts], gold)
-            single.update(error=err, seconds=round(time.perf_counter() - t0, 5), calls=len(single_provider.calls) if args.provider != "offline" else 0,
+            single.update(error=err, seconds=round(time.perf_counter() - t0 - (waited() - w0), 5), calls=len(single_provider.calls) if args.provider != "offline" else 0,
                           tokens=sum(c.tokens_in + c.tokens_out for c in single_provider.calls), usd=sum(c.cost_usd for c in single_provider.calls), est_tokens=len(inp.model_dump_json()) // 4)
             rows.append({"id": gold["id"], "title": gold["title"], "split": gold["split"], "source": gold["source"], "plausible_causes": gold["plausible_causes"],
-                         "triage_missed_the_sequence": bool(missed), "single_agent": single, "workflow": multi})
+                         "triage_missed_the_sequence": bool(missed), "rerun_after_provider_failure": bool(old), "single_agent": single, "workflow": multi})
+            if gold["id"] in kept:  # the free offline pass above only prepared the claim check below
+                rows[-1] = kept[gold["id"]]
 
             own = {e["line_no"] for e in db.all("SELECT e.line_no FROM events e JOIN sequence_events se ON se.event_id=e.id WHERE se.sequence_id=?", seed["id"])}
             lines = [x.model_copy(update={"context": gold["source"] != "synthetic" and n not in own}) for n, x in ev.items()]
@@ -118,7 +134,6 @@ def main():
               "review_accuracy": {"all": acc(claims), "heldout": acc([c for c in claims if c["split"] == "heldout"]),
                                   "supported_claims": acc([c for c in claims if c["expected"] == "supported"]), "unsupported_claims": acc([c for c in claims if c["expected"] == "unsupported"])},
               "review_errors": [c for c in claims if not c["correct"]], "scenarios": rows}
-    out = ROOT / f"eval/results/{prefix}_{args.provider}.json"
     out.write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: result[k] for k in ("summary", "review_accuracy", "review_errors")}, indent=1))
     for r in rows:
