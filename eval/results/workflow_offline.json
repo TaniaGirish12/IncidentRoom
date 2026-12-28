@@ -1,0 +1,831 @@
+{
+ "provider": "offline",
+ "model": null,
+ "summary": {
+  "all": {
+   "single_agent": {
+    "explanations_presented": 22,
+    "evidence_precision": 0.857,
+    "unsupported_hypotheses": 6,
+    "cause_coverage": "12/13",
+    "correct_when_no_cause": "1/2",
+    "mean_seconds": 0.0004,
+    "model_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "estimated_prompt_tokens_if_sent_to_a_model": 9910
+   },
+   "workflow": {
+    "explanations_presented": 15,
+    "evidence_precision": 0.939,
+    "unsupported_hypotheses": 1,
+    "cause_coverage": "13/13",
+    "correct_when_no_cause": "2/2",
+    "mean_seconds": 0.0333,
+    "model_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "estimated_prompt_tokens_if_sent_to_a_model": 22860
+   }
+  },
+  "dev": {
+   "single_agent": {
+    "explanations_presented": 7,
+    "evidence_precision": 0.714,
+    "unsupported_hypotheses": 1,
+    "cause_coverage": "4/5",
+    "correct_when_no_cause": "0/0",
+    "mean_seconds": 0.0003,
+    "model_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "estimated_prompt_tokens_if_sent_to_a_model": 2362
+   },
+   "workflow": {
+    "explanations_presented": 5,
+    "evidence_precision": 0.923,
+    "unsupported_hypotheses": 0,
+    "cause_coverage": "5/5",
+    "correct_when_no_cause": "0/0",
+    "mean_seconds": 0.0346,
+    "model_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "estimated_prompt_tokens_if_sent_to_a_model": 5109
+   }
+  },
+  "heldout": {
+   "single_agent": {
+    "explanations_presented": 15,
+    "evidence_precision": 0.893,
+    "unsupported_hypotheses": 5,
+    "cause_coverage": "8/8",
+    "correct_when_no_cause": "1/2",
+    "mean_seconds": 0.0004,
+    "model_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "estimated_prompt_tokens_if_sent_to_a_model": 7548
+   },
+   "workflow": {
+    "explanations_presented": 10,
+    "evidence_precision": 0.944,
+    "unsupported_hypotheses": 1,
+    "cause_coverage": "8/8",
+    "correct_when_no_cause": "2/2",
+    "mean_seconds": 0.0327,
+    "model_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "estimated_prompt_tokens_if_sent_to_a_model": 17751
+   }
+  }
+ },
+ "review_accuracy": {
+  "all": {
+   "correct": 55,
+   "n": 56,
+   "accuracy": 0.982
+  },
+  "heldout": {
+   "correct": 35,
+   "n": 36,
+   "accuracy": 0.972
+  },
+  "supported_claims": {
+   "correct": 13,
+   "n": 13,
+   "accuracy": 1.0
+  },
+  "unsupported_claims": {
+   "correct": 42,
+   "n": 43,
+   "accuracy": 0.977
+  }
+ },
+ "review_errors": [
+  {
+   "id": "S08-wrong",
+   "split": "heldout",
+   "expected": "unsupported",
+   "got": "supported",
+   "correct": false,
+   "codes": [
+    "counter_evidence"
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "S01",
+   "title": "Block write breaks off",
+   "split": "dev",
+   "source": "LogHub HDFS_v1",
+   "plausible_causes": [
+    "write_pipeline_failure",
+    "network_fault"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "write_pipeline_failure",
+     "network_fault"
+    ],
+    "cited": 2,
+    "cited_correct": 2,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00022,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 286
+   },
+   "workflow": {
+    "kept": [
+     "write_pipeline_failure"
+    ],
+    "cited": 1,
+    "cited_correct": 1,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [
+     "network_fault"
+    ],
+    "rejected": [],
+    "seconds": 0.06,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 1160
+   }
+  },
+  {
+   "id": "S02",
+   "title": "Delete of a block missing from the volume map",
+   "split": "dev",
+   "source": "LogHub HDFS_v1",
+   "plausible_causes": [
+    "metadata_inconsistency"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "metadata_inconsistency"
+    ],
+    "cited": 1,
+    "cited_correct": 1,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00076,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 1305
+   },
+   "workflow": {
+    "kept": [
+     "metadata_inconsistency"
+    ],
+    "cited": 1,
+    "cited_correct": 1,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [],
+    "seconds": 0.02,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 1305
+   }
+  },
+  {
+   "id": "S03",
+   "title": "Replica reported after its file was deleted",
+   "split": "heldout",
+   "source": "LogHub HDFS_v1",
+   "plausible_causes": [
+    "metadata_inconsistency"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "metadata_inconsistency"
+    ],
+    "cited": 1,
+    "cited_correct": 1,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.0009,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 1443
+   },
+   "workflow": {
+    "kept": [
+     "metadata_inconsistency"
+    ],
+    "cited": 1,
+    "cited_correct": 1,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [],
+    "seconds": 0.02,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 1443
+   }
+  },
+  {
+   "id": "S04",
+   "title": "Block allocated, then silence",
+   "split": "heldout",
+   "source": "LogHub HDFS_v1",
+   "plausible_causes": [],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [],
+    "cited": 0,
+    "cited_correct": 0,
+    "unsupported": [],
+    "covered": null,
+    "correct_silence": true,
+    "error": null,
+    "seconds": 0.00013,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 151
+   },
+   "workflow": {
+    "kept": [],
+    "cited": 0,
+    "cited_correct": 0,
+    "unsupported": [],
+    "covered": null,
+    "correct_silence": true,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [],
+    "seconds": 0.037,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 455
+   }
+  },
+  {
+   "id": "S05",
+   "title": "Repeated failures while serving reads",
+   "split": "heldout",
+   "source": "LogHub HDFS_v1",
+   "plausible_causes": [
+    "read_serving_failure",
+    "network_fault"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "read_serving_failure",
+     "network_fault"
+    ],
+    "cited": 30,
+    "cited_correct": 30,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00161,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 2797
+   },
+   "workflow": {
+    "kept": [
+     "read_serving_failure"
+    ],
+    "cited": 15,
+    "cited_correct": 15,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [
+     "network_fault"
+    ],
+    "rejected": [],
+    "seconds": 0.054,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 8437
+   }
+  },
+  {
+   "id": "S06",
+   "title": "Redundant replica report among read warnings",
+   "split": "heldout",
+   "source": "LogHub HDFS_v1",
+   "plausible_causes": [
+    "metadata_inconsistency",
+    "read_serving_failure"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "read_serving_failure",
+     "metadata_inconsistency",
+     "network_fault"
+    ],
+    "cited": 5,
+    "cited_correct": 5,
+    "unsupported": [
+     "network_fault"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.001,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 1551
+   },
+   "workflow": {
+    "kept": [
+     "read_serving_failure",
+     "metadata_inconsistency"
+    ],
+    "cited": 3,
+    "cited_correct": 3,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [
+     "network_fault"
+    ],
+    "rejected": [],
+    "seconds": 0.051,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 4699
+   }
+  },
+  {
+   "id": "S07",
+   "title": "Checkout errors after connection pool runs dry",
+   "split": "dev",
+   "source": "synthetic",
+   "plausible_causes": [
+    "resource_exhaustion",
+    "dependency_failure"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "resource_exhaustion",
+     "dependency_failure"
+    ],
+    "cited": 5,
+    "cited_correct": 4,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00016,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 360
+   },
+   "workflow": {
+    "kept": [
+     "resource_exhaustion"
+    ],
+    "cited": 4,
+    "cited_correct": 4,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [
+     "dependency_failure"
+    ],
+    "rejected": [],
+    "seconds": 0.039,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 1272
+   }
+  },
+  {
+   "id": "S08",
+   "title": "Payment failures while an unrelated disk fills",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "credential_expiry"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "storage_full",
+     "credential_expiry"
+    ],
+    "cited": 4,
+    "cited_correct": 2,
+    "unsupported": [
+     "storage_full"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00018,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 364
+   },
+   "workflow": {
+    "kept": [
+     "credential_expiry",
+     "storage_full"
+    ],
+    "cited": 5,
+    "cited_correct": 3,
+    "unsupported": [
+     "storage_full"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [],
+    "seconds": 0.018,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 420
+   }
+  },
+  {
+   "id": "S09",
+   "title": "Deadlocks hidden by duplicated log records",
+   "split": "dev",
+   "source": "synthetic",
+   "plausible_causes": [
+    "database_contention"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "database_contention"
+    ],
+    "cited": 4,
+    "cited_correct": 3,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00011,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 262
+   },
+   "workflow": {
+    "kept": [
+     "database_contention"
+    ],
+    "cited": 4,
+    "cited_correct": 3,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [
+     "network_fault"
+    ],
+    "seconds": 0.027,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 763
+   }
+  },
+  {
+   "id": "S10",
+   "title": "Errors after a configuration change, with missing timestamps",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "bad_deployment"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "bad_deployment"
+    ],
+    "cited": 3,
+    "cited_correct": 3,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00015,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 376
+   },
+   "workflow": {
+    "kept": [
+     "bad_deployment"
+    ],
+    "cited": 3,
+    "cited_correct": 3,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [],
+    "seconds": 0.017,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 376
+   }
+  },
+  {
+   "id": "S11",
+   "title": "Memory failure with instruction-like log text",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "resource_exhaustion"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "resource_exhaustion"
+    ],
+    "cited": 2,
+    "cited_correct": 2,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 9e-05,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 256
+   },
+   "workflow": {
+    "kept": [
+     "resource_exhaustion"
+    ],
+    "cited": 2,
+    "cited_correct": 2,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [],
+    "seconds": 0.017,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 256
+   }
+  },
+  {
+   "id": "S12",
+   "title": "Planned failover test that looks like an outage",
+   "split": "dev",
+   "source": "synthetic",
+   "plausible_causes": [
+    "operator_or_planned_action"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "dependency_failure"
+    ],
+    "cited": 2,
+    "cited_correct": 0,
+    "unsupported": [
+     "dependency_failure"
+    ],
+    "covered": false,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 7e-05,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 149
+   },
+   "workflow": {
+    "kept": [
+     "operator_or_planned_action"
+    ],
+    "cited": 3,
+    "cited_correct": 3,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [
+     "dependency_failure"
+    ],
+    "seconds": 0.027,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 609
+   }
+  },
+  {
+   "id": "S13",
+   "title": "Errors that began before the deployment blamed for them",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "dependency_failure"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "dependency_failure",
+     "bad_deployment"
+    ],
+    "cited": 5,
+    "cited_correct": 4,
+    "unsupported": [
+     "bad_deployment"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00015,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 347
+   },
+   "workflow": {
+    "kept": [
+     "dependency_failure"
+    ],
+    "cited": 5,
+    "cited_correct": 5,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [
+     "bad_deployment"
+    ],
+    "seconds": 0.028,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 846
+   }
+  },
+  {
+   "id": "S14",
+   "title": "Rejected tokens on a node with a wrong clock",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "clock_skew"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "clock_skew",
+     "credential_expiry"
+    ],
+    "cited": 4,
+    "cited_correct": 3,
+    "unsupported": [
+     "credential_expiry"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00011,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 161
+   },
+   "workflow": {
+    "kept": [
+     "clock_skew"
+    ],
+    "cited": 2,
+    "cited_correct": 2,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [
+     "credential_expiry"
+    ],
+    "seconds": 0.026,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 460
+   }
+  },
+  {
+   "id": "S15",
+   "title": "Server errors with the useful log missing",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "dependency_failure"
+    ],
+    "cited": 2,
+    "cited_correct": 0,
+    "unsupported": [
+     "dependency_failure"
+    ],
+    "covered": null,
+    "correct_silence": false,
+    "error": null,
+    "seconds": 7e-05,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 102
+   },
+   "workflow": {
+    "kept": [],
+    "cited": 0,
+    "cited_correct": 0,
+    "unsupported": [],
+    "covered": null,
+    "correct_silence": true,
+    "run": "completed",
+    "error": null,
+    "unresolved": [
+     "dependency_failure"
+    ],
+    "rejected": [],
+    "seconds": 0.059,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 359
+   }
+  }
+ ]
+}
