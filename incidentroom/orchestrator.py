@@ -211,13 +211,13 @@ class Orchestrator:
 
     def _review(self, run, state, provider):
         cid = run["case_id"]
-        lines = self._lines(cid)
+        lines, affected = self._lines(cid), affected_services(self.db, cid)
         with self.db.tx() as con:
             items = self._open(con, cid)
         t0 = time.perf_counter()
-        results = {hid: reviewer.run(ReviewInput(draft=d, evidence=lines)) for hid, _, d in items}
+        results = {hid: reviewer.run(ReviewInput(draft=d, evidence=lines, affected_services=affected)) for hid, _, d in items}
         ms = int((time.perf_counter() - t0) * 1000)
-        ask = [ReviewInput(draft=d, evidence=lines) for hid, _, d in items if results[hid].verdict != "rejected"][:3]
+        ask = [ReviewInput(draft=d, evidence=lines, affected_services=affected) for hid, _, d in items if results[hid].verdict != "rejected"][:3]
         critiques = {c.category: c for c in provider.critique(ask, self._guard(cid, provider)).critiques}
         with self.db.tx() as con:
             self._drain(con, run, provider)
@@ -257,6 +257,15 @@ class Orchestrator:
             con.execute("UPDATE cases SET status='in_review', updated=? WHERE id=?", (now(), cid))
             audit(con, cid, "system", "report_generated", version=version)
             self._advance(con, run, state, "done")
+
+
+def affected_services(db: DB, case_id: int) -> list[str]:
+    """Services of the sequences a person opened the case on, not those triage linked later."""
+    row = db.one("SELECT detail FROM audit_log WHERE case_id=? AND action='case_created'", case_id)
+    ids = json.loads(row["detail"])["sequences"] if row else []
+    rows = db.all(f"SELECT DISTINCT e.service FROM events e JOIN sequence_events se ON se.event_id=e.id JOIN sequences s ON s.id=se.sequence_id "
+                  f"WHERE s.kind='service window' AND e.service IS NOT NULL AND s.id IN ({','.join('?' * len(ids))})", *ids)
+    return sorted(r["service"] for r in rows)
 
 
 def to_line(r: dict, context=False) -> Line:

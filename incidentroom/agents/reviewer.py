@@ -7,6 +7,7 @@ import re
 
 from ..contracts import Critique, Objection, ReviewInput, ReviewOutput, SearchRequest
 from ..knowledge import CATEGORIES, CHANGE_START
+from ..parsing import TRACE_ID
 from .hypothesis import matching
 
 OVERCLAIM = re.compile(r"\b(verified|confirmed|proven|definitive|certain(ly)?|undoubtedly|without doubt|the root cause (is|was)|is the root cause)\b", re.I)
@@ -15,6 +16,29 @@ NEGATED = re.compile(r"\b(not|never|un|cannot be|no)\s*(yet\s+|been\s+)*(verifie
 
 def _search(strategy, reason, **params):
     return SearchRequest(strategy=strategy, params=params, reason=reason)
+
+
+def linked_services(affected: list[str], lines) -> set[str]:
+    """Services the log connects to the affected ones, directly or through others.
+
+    A link is a line that names the other service, a shared request or job ID, or
+    a shared first name part, as in inventory-api and inventory-db.
+    """
+    text, ids = {}, {}
+    for x in lines:
+        if x.service:
+            text[x.service] = text.get(x.service, "") + "\n" + x.text
+            ids.setdefault(x.service, set()).update(TRACE_ID.findall(x.text))
+    names = lambda service, body: re.search(rf"(?<![\w.-]){re.escape(service)}(?![\w-])", body, re.I)  # noqa: E731
+    stem = lambda service: re.split(r"[-_.]", service)[0].lower()  # noqa: E731
+    linked, queue = set(affected), list(affected)
+    while queue:
+        a = queue.pop()
+        for b in text.keys() - linked:
+            if names(b, text.get(a, "")) or names(a, text[b]) or ids.get(a, set()) & ids[b] or stem(a) == stem(b):
+                linked.add(b)
+                queue.append(b)
+    return linked
 
 
 def run(inp: ReviewInput) -> ReviewOutput:
@@ -45,6 +69,13 @@ def run(inp: ReviewInput) -> ReviewOutput:
         reject.append(Objection(code="no_signal", message="The cited lines do not describe this cause.", lines=[x.line_no for x in cited][:10]))
 
     clean = [x for x in inp.evidence if not (x.injection or x.context or x.duplicate)]
+    if inp.affected_services:
+        linked = linked_services(inp.affected_services, clean)
+        apart = [x for x in direct + symptom if x.service and x.service not in linked]
+        if apart:
+            doubt.append(Objection(code="unrelated_service", message="No line connects this service to the affected one: "
+                                   + ", ".join(sorted({x.service for x in apart})) + ".", lines=sorted({x.line_no for x in apart})[:10]))
+            direct, symptom = [x for x in direct if x not in apart], [x for x in symptom if x not in apart]
     errors = sorted((x for x in clean if x.level in ("ERROR", "FATAL") and x.time), key=lambda x: x.time)
     if d.category == "bad_deployment" and not reject:
         changes = [x for x in clean if CHANGE_START.search(x.text)]

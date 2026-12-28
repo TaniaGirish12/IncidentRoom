@@ -85,7 +85,8 @@ def hypothesis_prompt(inp: HypothesisInput) -> str:
 
 def critique_prompt(items: list[ReviewInput]) -> str:
     claims = json.dumps([i.draft.model_dump(include={"category", "statement", "supporting", "contradicting"}) for i in items], indent=1)
-    return ("Challenge each claim. Report a problem if the cited lines do not support it, if the order of events contradicts it, "
+    where = f"The affected service is {', '.join(items[0].affected_services)}. " if items[0].affected_services else ""
+    return (where + "Challenge each claim. Report a problem if the cited lines do not support it, if the order of events contradicts it, "
             "if it concerns an unrelated service, or if other lines explain the events better. "
             f"If you find no problem, set has_problem to false and problem to an empty string.\n<claims>\n{claims}\n</claims>\n\n{render(items[0].evidence)}")
 

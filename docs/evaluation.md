@@ -1,6 +1,6 @@
 # Evaluation report
 
-28 December 2026, v1.0. Raw results: [detector.json](../eval/results/detector.json), [workflow_offline.json](../eval/results/workflow_offline.json).
+28 December 2026, v1.0. Raw results: [detector.json](../eval/results/detector.json), [workflow_offline_v1.0.json](../eval/results/workflow_offline_v1.0.json). Sections 1 to 5 describe v1.0 and are unchanged. Section 6 covers the later fix for S08.
 
 ## Targets set in the proposal
 
@@ -57,7 +57,7 @@ Each scenario has planted claims: a good one, one worded as certain, a wrong cau
 
 | Case | What went wrong | Status |
 |---|---|---|
-| S08 | A full disk on the log archiver is kept as a plausible cause of payment failures, beside the correct expired certificate. The reviewer weighs lines but does not check which service is affected. | [Issue 4](https://github.com/TaniaGirish12/IncidentRoom/issues/4). Not fixed now, because S08 is held out |
+| S08 | A full disk on the log archiver is kept as a plausible cause of payment failures, beside the correct expired certificate. The reviewer weighs lines but does not check which service is affected. | [Issue 4](https://github.com/TaniaGirish12/IncidentRoom/issues/4). Fixed after v1.0, see section 6 |
 | S01, S05, S07 | A second cause that the key calls plausible stays unresolved | Accepted: caution is intended |
 | S02 and others | The agent cites the line that names the condition and misses context such as the delete requests | Limits recall |
 | Unseen patterns | 28 false alarms among 186 normal blocks | [Issue 5](https://github.com/TaniaGirish12/IncidentRoom/issues/5) |
@@ -81,12 +81,36 @@ Each scenario has planted claims: a good one, one worded as certain, a wrong cau
 
 The J2 test found a real defect: simulating a remediation crashed. A walk through the interface found two more. The report left out the reviewer's reason for a rejection, and a person could not propose a cause when the agents found none. All three are fixed.
 
+## 6. After v1.0: the affected-service check
+
+**Problem.** In S08 the reviewer accepted a fault in a service that had nothing to do with the incident.
+
+**Method.** S08 could no longer serve as a fair test, so eight new scenarios were [committed](https://github.com/TaniaGirish12/IncidentRoom/commit/14e041f) before the reviewer was changed. Four have an unrelated fault beside the real problem. Four are controls in which the cause really is in another service, so distrusting every other service would fail.
+
+**Change.** The reviewer works out which services the log links to the affected one: by name, by a shared request or job ID, or by a shared name prefix. A fault in an unlinked service no longer counts as support.
+
+| 8 new scenarios, offline | Single agent | v1.0 reviewer | New reviewer |
+|---|---|---|---|
+| Causes presented | 15 | 12 | 7 |
+| Unsupported causes | 7 | 4 | **0** |
+| Evidence precision | 0.522 | 0.600 | **1.000** |
+| Evidence recall | 1.000 | 1.000 | 0.917 |
+| A plausible cause found | 7 of 7 | 7 of 7 | **6 of 7** |
+| Planted claims judged correctly | not applicable | 26 of 30 | 29 of 30 |
+
+**New failure, R04.** A storage node fills up and photo uploads fail, but no line links the two services. The cause now stays unresolved instead of plausible. We accept this: the claim stays visible with its objection, and a reviewer can still accept it.
+
+**Original 15 scenarios.** Unsupported causes fall from 1 to 0 and no plausible cause is lost. This is a regression check, not new evidence, because S08 prompted the change.
+
+**Limits.** The same author wrote these scenarios with the intended fix in mind, and eight is few. The prefix rule can also link services that only share a first word. Raw results: [before](../eval/results/service_offline_before.json), [after](../eval/results/service_offline.json).
+
 ## Reproduce
 
 ```bash
 .venv/bin/python -m pytest -q
 .venv/bin/python eval/run_detector.py
 .venv/bin/python eval/run_workflow.py
+.venv/bin/python eval/run_workflow.py --set service
 ```
 
-With a key in `.env`, add `--provider gemini` to the last command. This costs money.
+With a key in `.env`, add `--provider gemini` to either of the last two commands. This costs money.

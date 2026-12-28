@@ -44,6 +44,7 @@ Typed definitions are in [`contracts.py`](../incidentroom/contracts.py). Output 
 | Triage and retrieval are ordinary code | They are repeatable, free and testable | Less flexible than a model that writes its own queries |
 | Review rules run before the model, which can only lower a verdict | A persuasive model cannot approve its own claim | Some good causes stay unresolved |
 | "Plausible" is the best automatic verdict, with confidence capped at medium | Logs cannot prove a cause | Reports never sound certain |
+| A fault counts only if the log links its service to the affected one, by name, shared ID or shared name prefix | Unrelated faults often happen at the same time | A real cause without a written link stays unresolved |
 | Search signatures are unique per case, enforced by the database | A rejection must lead to a new search, not to new wording | Searches eventually run out, and the app says so |
 | Each step saves its result and the next step together | A crash or outage loses at most one step | A failed model step is paid for again |
 | SQLite and plain JavaScript | One start command, no build step or server to install | One computer, modest load |

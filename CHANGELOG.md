@@ -1,5 +1,9 @@
 # Change log
 
+## Unreleased
+- The reviewer no longer accepts a fault in a service that the log does not link to the affected one (issue 4).
+- Eight new scenarios: `python eval/run_workflow.py --set service`.
+
 ## v1.0 (28 December 2026)
 - People can propose their own hypotheses, with the same review checks.
 - Evaluation report with all failures, evidence recall, architecture and backlog.

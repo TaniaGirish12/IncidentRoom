@@ -10,7 +10,7 @@ from .agents import evidence, reviewer
 from .contracts import Draft, ReviewInput
 from .db import DB, audit, now
 from .knowledge import CATEGORIES
-from .orchestrator import save_draft, to_line
+from .orchestrator import affected_services, save_draft, to_line
 
 SESSION_SECONDS = 12 * 3600
 DEMO_USERS = [("ana", "analyst"), ("ravi", "reviewer"), ("vera", "viewer")]
@@ -165,7 +165,7 @@ def decide(db: DB, orch, user: dict, hyp_id: int, action: str, reason: str, stat
                       confidence=confidence or last["confidence"], uncertainty=(uncertainty or last["uncertainty"]).strip())
     except ValueError:
         raise Problem(422, "The statement needs 10 to 600 characters, and at most 60 supporting lines.") from None
-    check = reviewer.run(ReviewInput(draft=draft, evidence=[to_line(ev[n]) for n in sorted(in_case | set(supporting))]))
+    check = reviewer.run(ReviewInput(draft=draft, evidence=[to_line(ev[n]) for n in sorted(in_case | set(supporting))], affected_services=affected_services(db, cid)))
     blocking = [o for o in check.objections if o.code in ("overclaim", "no_citation", "unknown_citation")]
     if blocking:
         raise Problem(422, " ".join(o.message for o in blocking))
@@ -201,7 +201,7 @@ def propose(db: DB, user: dict, case_id: int, category: str, statement: str, unc
     except ValueError:
         raise Problem(422, "The statement needs 10 to 600 characters, and the open question at least 5.") from None
     known = {r["line_no"] for r in db.all("SELECT e.line_no FROM case_evidence ce JOIN events e ON e.id=ce.event_id WHERE ce.case_id=?", case_id)}
-    check = reviewer.run(ReviewInput(draft=draft, evidence=[to_line(ev[n]) for n in sorted(known | set(lines))]))
+    check = reviewer.run(ReviewInput(draft=draft, evidence=[to_line(ev[n]) for n in sorted(known | set(lines))], affected_services=affected_services(db, case_id)))
     if any(o.code == "overclaim" for o in check.objections):
         raise Problem(422, "The wording claims certainty. Logs alone cannot verify a root cause.")
     # The catalogue cannot judge every human argument, so a doubt leaves it open for a reviewer.

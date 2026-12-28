@@ -21,7 +21,7 @@ from incidentroom.agents import reviewer  # noqa: E402
 from incidentroom.contracts import Draft, HypothesisInput, ReviewInput  # noqa: E402
 from incidentroom.db import DB  # noqa: E402
 from incidentroom.ingest import import_log  # noqa: E402
-from incidentroom.orchestrator import Orchestrator, to_line  # noqa: E402
+from incidentroom.orchestrator import Orchestrator, affected_services, to_line  # noqa: E402
 from incidentroom.service import create_case, create_user  # noqa: E402
 
 
@@ -107,7 +107,8 @@ def main():
             own = {e["line_no"] for e in db.all("SELECT e.line_no FROM events e JOIN sequence_events se ON se.event_id=e.id WHERE se.sequence_id=?", seed["id"])}
             lines = [x.model_copy(update={"context": gold["source"] != "synthetic" and n not in own}) for n, x in ev.items()]
             for c in gold["claims"]:
-                verdict = reviewer.run(ReviewInput(draft=Draft(category=c["category"], statement=c["statement"], supporting=c["cites"], confidence="medium", uncertainty="Not stated."), evidence=lines))
+                verdict = reviewer.run(ReviewInput(draft=Draft(category=c["category"], statement=c["statement"], supporting=c["cites"], confidence="medium", uncertainty="Not stated."), evidence=lines,
+                                                   affected_services=affected_services(db, case)))
                 got = "supported" if verdict.verdict == "plausible" else "unsupported"
                 claims.append({"id": c["id"], "split": gold["split"], "expected": c["expected"], "got": got, "correct": got == c["expected"], "codes": [o.code for o in verdict.objections]})
     parts = {"all": rows, "dev": [r for r in rows if r["split"] == "dev"], "heldout": [r for r in rows if r["split"] == "heldout"]}

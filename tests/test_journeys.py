@@ -239,3 +239,14 @@ def test_people_can_propose_a_cause_when_agents_find_none(ana, vera):
     assert h["status"] == "unresolved" and h["versions"][0]["author"] == "ana" and h["versions"][0]["reviews"][0]["objections"]
     assert ana.post(url, json=body).status_code == 409
     assert "resource_exhaustion" in {x["category"] for x in citations_are_real(ana, cid)["unresolved"]}
+
+
+def test_unrelated_fault_is_not_presented_as_a_cause(ana):
+    """Issue 4: a full disk on the log archiver was offered as a cause of payment failures."""
+    cid = ana.open_case("S08")
+    ana.post(f"/api/cases/{cid}/run")
+    hyps = {h["category"]: h for h in ana.case(cid)["hypotheses"]}
+    assert hyps["credential_expiry"]["status"] == "plausible"
+    assert hyps["storage_full"]["status"] == "rejected"
+    codes = {o["code"] for v in hyps["storage_full"]["versions"] for r in v["reviews"] for o in r["objections"]}
+    assert "unrelated_service" in codes

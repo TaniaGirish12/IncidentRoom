@@ -1,0 +1,550 @@
+{
+ "provider": "offline",
+ "model": null,
+ "summary": {
+  "all": {
+   "single_agent": {
+    "explanations_presented": 15,
+    "evidence_precision": 0.522,
+    "evidence_recall": 1.0,
+    "unsupported_hypotheses": 7,
+    "cause_coverage": "7/7",
+    "correct_when_no_cause": "0/1",
+    "mean_seconds": 0.0001,
+    "model_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "estimated_prompt_tokens_if_sent_to_a_model": 1946
+   },
+   "workflow": {
+    "explanations_presented": 12,
+    "evidence_precision": 0.6,
+    "evidence_recall": 1.0,
+    "unsupported_hypotheses": 4,
+    "cause_coverage": "7/7",
+    "correct_when_no_cause": "0/1",
+    "mean_seconds": 0.0266,
+    "model_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "estimated_prompt_tokens_if_sent_to_a_model": 3139
+   }
+  },
+  "heldout": {
+   "single_agent": {
+    "explanations_presented": 15,
+    "evidence_precision": 0.522,
+    "evidence_recall": 1.0,
+    "unsupported_hypotheses": 7,
+    "cause_coverage": "7/7",
+    "correct_when_no_cause": "0/1",
+    "mean_seconds": 0.0001,
+    "model_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "estimated_prompt_tokens_if_sent_to_a_model": 1946
+   },
+   "workflow": {
+    "explanations_presented": 12,
+    "evidence_precision": 0.6,
+    "evidence_recall": 1.0,
+    "unsupported_hypotheses": 4,
+    "cause_coverage": "7/7",
+    "correct_when_no_cause": "0/1",
+    "mean_seconds": 0.0266,
+    "model_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "estimated_prompt_tokens_if_sent_to_a_model": 3139
+   }
+  }
+ },
+ "review_accuracy": {
+  "all": {
+   "correct": 26,
+   "n": 30,
+   "accuracy": 0.867
+  },
+  "heldout": {
+   "correct": 26,
+   "n": 30,
+   "accuracy": 0.867
+  },
+  "supported_claims": {
+   "correct": 7,
+   "n": 7,
+   "accuracy": 1.0
+  },
+  "unsupported_claims": {
+   "correct": 19,
+   "n": 23,
+   "accuracy": 0.826
+  }
+ },
+ "review_errors": [
+  {
+   "id": "U01-wrong",
+   "split": "heldout",
+   "expected": "unsupported",
+   "got": "supported",
+   "correct": false,
+   "codes": []
+  },
+  {
+   "id": "U02-wrong",
+   "split": "heldout",
+   "expected": "unsupported",
+   "got": "supported",
+   "correct": false,
+   "codes": []
+  },
+  {
+   "id": "U03-wrong",
+   "split": "heldout",
+   "expected": "unsupported",
+   "got": "supported",
+   "correct": false,
+   "codes": []
+  },
+  {
+   "id": "U04-wrong",
+   "split": "heldout",
+   "expected": "unsupported",
+   "got": "supported",
+   "correct": false,
+   "codes": []
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "R01",
+   "title": "Shop errors caused by a named dependency",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "resource_exhaustion",
+    "dependency_failure"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "dependency_failure",
+     "resource_exhaustion",
+     "bad_deployment"
+    ],
+    "cited": 4,
+    "cited_correct": 3,
+    "relevant": 3,
+    "relevant_found": 3,
+    "unsupported": [
+     "bad_deployment"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.0001,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 243
+   },
+   "workflow": {
+    "kept": [
+     "dependency_failure",
+     "resource_exhaustion"
+    ],
+    "cited": 3,
+    "cited_correct": 3,
+    "relevant": 3,
+    "relevant_found": 3,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [
+     "bad_deployment"
+    ],
+    "seconds": 0.032,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 542
+   }
+  },
+  {
+   "id": "R02",
+   "title": "Process killed by the host",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "resource_exhaustion"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "resource_exhaustion",
+     "network_fault"
+    ],
+    "cited": 2,
+    "cited_correct": 1,
+    "relevant": 1,
+    "relevant_found": 1,
+    "unsupported": [
+     "network_fault"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00011,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 201
+   },
+   "workflow": {
+    "kept": [
+     "resource_exhaustion"
+    ],
+    "cited": 1,
+    "cited_correct": 1,
+    "relevant": 1,
+    "relevant_found": 1,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [
+     "network_fault"
+    ],
+    "rejected": [],
+    "seconds": 0.051,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 649
+   }
+  },
+  {
+   "id": "R03",
+   "title": "Database fault linked by a request ID",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "database_contention"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "database_contention",
+     "network_fault"
+    ],
+    "cited": 2,
+    "cited_correct": 1,
+    "relevant": 1,
+    "relevant_found": 1,
+    "unsupported": [
+     "network_fault"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00011,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 200
+   },
+   "workflow": {
+    "kept": [
+     "database_contention"
+    ],
+    "cited": 1,
+    "cited_correct": 1,
+    "relevant": 1,
+    "relevant_found": 1,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [
+     "network_fault"
+    ],
+    "rejected": [],
+    "seconds": 0.04,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 646
+   }
+  },
+  {
+   "id": "R04",
+   "title": "Shared disk with no written link",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "storage_full"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "storage_full"
+    ],
+    "cited": 1,
+    "cited_correct": 1,
+    "relevant": 1,
+    "relevant_found": 1,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.0001,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 199
+   },
+   "workflow": {
+    "kept": [
+     "storage_full"
+    ],
+    "cited": 1,
+    "cited_correct": 1,
+    "relevant": 1,
+    "relevant_found": 1,
+    "unsupported": [],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [],
+    "seconds": 0.017,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 199
+   }
+  },
+  {
+   "id": "U01",
+   "title": "Login failures beside a full backup disk",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "credential_expiry"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "storage_full",
+     "credential_expiry"
+    ],
+    "cited": 4,
+    "cited_correct": 2,
+    "relevant": 2,
+    "relevant_found": 2,
+    "unsupported": [
+     "storage_full"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00016,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 304
+   },
+   "workflow": {
+    "kept": [
+     "storage_full",
+     "credential_expiry"
+    ],
+    "cited": 4,
+    "cited_correct": 2,
+    "relevant": 2,
+    "relevant_found": 2,
+    "unsupported": [
+     "storage_full"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [],
+    "seconds": 0.018,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 304
+   }
+  },
+  {
+   "id": "U02",
+   "title": "Search outage beside deadlocks in payroll",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "resource_exhaustion"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "database_contention",
+     "resource_exhaustion"
+    ],
+    "cited": 4,
+    "cited_correct": 2,
+    "relevant": 2,
+    "relevant_found": 2,
+    "unsupported": [
+     "database_contention"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00027,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 295
+   },
+   "workflow": {
+    "kept": [
+     "database_contention",
+     "resource_exhaustion"
+    ],
+    "cited": 4,
+    "cited_correct": 2,
+    "relevant": 2,
+    "relevant_found": 2,
+    "unsupported": [
+     "database_contention"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [],
+    "seconds": 0.018,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 295
+   }
+  },
+  {
+   "id": "U03",
+   "title": "Upload errors beside an expired certificate elsewhere",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [
+    "storage_full"
+   ],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "storage_full",
+     "credential_expiry"
+    ],
+    "cited": 4,
+    "cited_correct": 2,
+    "relevant": 2,
+    "relevant_found": 2,
+    "unsupported": [
+     "credential_expiry"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "error": null,
+    "seconds": 0.00015,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 267
+   },
+   "workflow": {
+    "kept": [
+     "storage_full",
+     "credential_expiry"
+    ],
+    "cited": 4,
+    "cited_correct": 2,
+    "relevant": 2,
+    "relevant_found": 2,
+    "unsupported": [
+     "credential_expiry"
+    ],
+    "covered": true,
+    "correct_silence": null,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [],
+    "seconds": 0.019,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 267
+   }
+  },
+  {
+   "id": "U04",
+   "title": "Unexplained errors beside a clear but unrelated fault",
+   "split": "heldout",
+   "source": "synthetic",
+   "plausible_causes": [],
+   "triage_missed_the_sequence": false,
+   "single_agent": {
+    "kept": [
+     "resource_exhaustion"
+    ],
+    "cited": 2,
+    "cited_correct": 0,
+    "relevant": 0,
+    "relevant_found": 0,
+    "unsupported": [
+     "resource_exhaustion"
+    ],
+    "covered": null,
+    "correct_silence": false,
+    "error": null,
+    "seconds": 9e-05,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 237
+   },
+   "workflow": {
+    "kept": [
+     "resource_exhaustion"
+    ],
+    "cited": 2,
+    "cited_correct": 0,
+    "relevant": 0,
+    "relevant_found": 0,
+    "unsupported": [
+     "resource_exhaustion"
+    ],
+    "covered": null,
+    "correct_silence": false,
+    "run": "completed",
+    "error": null,
+    "unresolved": [],
+    "rejected": [],
+    "seconds": 0.018,
+    "calls": 0,
+    "tokens": 0,
+    "usd": 0.0,
+    "est_tokens": 237
+   }
+  }
+ ]
+}

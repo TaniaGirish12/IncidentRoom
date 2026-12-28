@@ -58,8 +58,9 @@ Contracts, data flow and design decisions are in [docs/architecture.md](docs/arc
 | Anomaly F1, 200 held-out HDFS blocks | 0.662 (keywords) | **1.000** |
 | Anomaly F1, 20,000 blocks at the natural rate | 0.133 (keywords, template text only) | **0.975** |
 | Anomaly F1, 219 blocks with patterns unseen in training | not measured | 0.702 |
-| Unsupported causes presented, 15 scenarios | 6 of 22 (single agent) | **1 of 15** |
-| Evidence precision / recall, 15 scenarios | 0.857 / 0.651 | **0.939 / 0.730** |
+| Unsupported causes presented, 15 scenarios (v1.0) | 6 of 22 (single agent) | **1 of 15** |
+| Evidence precision / recall, 15 scenarios (v1.0) | 0.857 / 0.651 | **0.939 / 0.730** |
+| Unsupported causes presented, 8 new scenarios about unrelated services | 4 of 12 (v1.0 reviewer) | **0 of 7** (current reviewer) |
 
 **Read these with care.** The scenario results use the offline rules, and one author wrote both the rules and the scenarios. They show what review adds to the same drafts. They do not predict quality on unfamiliar incidents or with Gemini. Method, failures and missing evidence are in [docs/evaluation.md](docs/evaluation.md).
 
@@ -83,7 +84,7 @@ With `gemini-3.5-flash-lite` (USD 0.30 per million input tokens and 2.50 per mil
 ## Known limitations
 
 - **No live Gemini run yet.** The client is tested only against simulated replies.
-- **The reviewer can miss an unrelated service.** It kept a full disk on the log archiver as a possible cause of payment failures ([issue 4](https://github.com/TaniaGirish12/IncidentRoom/issues/4)).
+- **A real cause can stay unresolved.** If no log line links the faulty service to the affected one, the reviewer keeps the cause as unresolved and a person must decide.
 - **The cause catalogue has 12 entries.** Offline mode recognises only wording it knows.
 - **Injection detection uses patterns.** A new phrasing can pass the filter. Schema checks, line checks and the absence of any command execution limit the damage.
 - **It is built for one computer.** It uses SQLite, listens only locally and ships demo accounts. It is not hardened for the internet.
@@ -92,8 +93,7 @@ With `gemini-3.5-flash-lite` (USD 0.30 per million input tokens and 2.50 per mil
 ## Next version
 
 1. Measure Gemini and complete the independent reviews ([1](https://github.com/TaniaGirish12/IncidentRoom/issues/1), [2](https://github.com/TaniaGirish12/IncidentRoom/issues/2), [3](https://github.com/TaniaGirish12/IncidentRoom/issues/3)).
-2. Check that a cause concerns the affected service ([4](https://github.com/TaniaGirish12/IncidentRoom/issues/4)).
-3. Improve precision on unseen patterns ([5](https://github.com/TaniaGirish12/IncidentRoom/issues/5)).
+2. Improve precision on unseen patterns ([5](https://github.com/TaniaGirish12/IncidentRoom/issues/5)).
 
 ## Project records
 

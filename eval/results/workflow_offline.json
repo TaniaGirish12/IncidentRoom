@@ -10,24 +10,24 @@
     "unsupported_hypotheses": 6,
     "cause_coverage": "12/13",
     "correct_when_no_cause": "1/2",
-    "mean_seconds": 0.0004,
+    "mean_seconds": 0.0007,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
     "estimated_prompt_tokens_if_sent_to_a_model": 9910
    },
    "workflow": {
-    "explanations_presented": 15,
-    "evidence_precision": 0.939,
+    "explanations_presented": 14,
+    "evidence_precision": 0.979,
     "evidence_recall": 0.73,
-    "unsupported_hypotheses": 1,
+    "unsupported_hypotheses": 0,
     "cause_coverage": "13/13",
     "correct_when_no_cause": "2/2",
-    "mean_seconds": 0.0381,
+    "mean_seconds": 0.0591,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
-    "estimated_prompt_tokens_if_sent_to_a_model": 22860
+    "estimated_prompt_tokens_if_sent_to_a_model": 23324
    }
   },
   "dev": {
@@ -38,7 +38,7 @@
     "unsupported_hypotheses": 1,
     "cause_coverage": "4/5",
     "correct_when_no_cause": "0/0",
-    "mean_seconds": 0.0003,
+    "mean_seconds": 0.0005,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
@@ -51,7 +51,7 @@
     "unsupported_hypotheses": 0,
     "cause_coverage": "5/5",
     "correct_when_no_cause": "0/0",
-    "mean_seconds": 0.039,
+    "mean_seconds": 0.0646,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
@@ -66,37 +66,37 @@
     "unsupported_hypotheses": 5,
     "cause_coverage": "8/8",
     "correct_when_no_cause": "1/2",
-    "mean_seconds": 0.0005,
+    "mean_seconds": 0.0008,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
     "estimated_prompt_tokens_if_sent_to_a_model": 7548
    },
    "workflow": {
-    "explanations_presented": 10,
-    "evidence_precision": 0.944,
+    "explanations_presented": 9,
+    "evidence_precision": 1.0,
     "evidence_recall": 0.791,
-    "unsupported_hypotheses": 1,
+    "unsupported_hypotheses": 0,
     "cause_coverage": "8/8",
     "correct_when_no_cause": "2/2",
-    "mean_seconds": 0.0376,
+    "mean_seconds": 0.0564,
     "model_calls": 0,
     "tokens": 0,
     "cost_usd": 0.0,
-    "estimated_prompt_tokens_if_sent_to_a_model": 17751
+    "estimated_prompt_tokens_if_sent_to_a_model": 18215
    }
   }
  },
  "review_accuracy": {
   "all": {
-   "correct": 55,
+   "correct": 56,
    "n": 56,
-   "accuracy": 0.982
+   "accuracy": 1.0
   },
   "heldout": {
-   "correct": 35,
+   "correct": 36,
    "n": 36,
-   "accuracy": 0.972
+   "accuracy": 1.0
   },
   "supported_claims": {
    "correct": 13,
@@ -104,23 +104,12 @@
    "accuracy": 1.0
   },
   "unsupported_claims": {
-   "correct": 42,
+   "correct": 43,
    "n": 43,
-   "accuracy": 0.977
+   "accuracy": 1.0
   }
  },
- "review_errors": [
-  {
-   "id": "S08-wrong",
-   "split": "heldout",
-   "expected": "unsupported",
-   "got": "supported",
-   "correct": false,
-   "codes": [
-    "counter_evidence"
-   ]
-  }
- ],
+ "review_errors": [],
  "scenarios": [
   {
    "id": "S01",
@@ -145,7 +134,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00023,
+    "seconds": 0.00038,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -168,7 +157,7 @@
      "network_fault"
     ],
     "rejected": [],
-    "seconds": 0.04,
+    "seconds": 0.066,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -196,7 +185,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00081,
+    "seconds": 0.00143,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -217,7 +206,7 @@
     "error": null,
     "unresolved": [],
     "rejected": [],
-    "seconds": 0.033,
+    "seconds": 0.056,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -245,7 +234,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00092,
+    "seconds": 0.00115,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -266,7 +255,7 @@
     "error": null,
     "unresolved": [],
     "rejected": [],
-    "seconds": 0.021,
+    "seconds": 0.038,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -290,7 +279,7 @@
     "covered": null,
     "correct_silence": true,
     "error": null,
-    "seconds": 0.00013,
+    "seconds": 0.00022,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -309,7 +298,7 @@
     "error": null,
     "unresolved": [],
     "rejected": [],
-    "seconds": 0.038,
+    "seconds": 0.064,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -339,7 +328,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00171,
+    "seconds": 0.00318,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -362,7 +351,7 @@
      "network_fault"
     ],
     "rejected": [],
-    "seconds": 0.058,
+    "seconds": 0.101,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -395,7 +384,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00102,
+    "seconds": 0.0019,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -419,7 +408,7 @@
      "network_fault"
     ],
     "rejected": [],
-    "seconds": 0.052,
+    "seconds": 0.091,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -449,7 +438,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00021,
+    "seconds": 0.00039,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -472,7 +461,7 @@
      "dependency_failure"
     ],
     "rejected": [],
-    "seconds": 0.047,
+    "seconds": 0.08,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -503,7 +492,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00024,
+    "seconds": 0.00025,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -511,27 +500,26 @@
    },
    "workflow": {
     "kept": [
-     "credential_expiry",
-     "storage_full"
+     "credential_expiry"
     ],
-    "cited": 5,
+    "cited": 3,
     "cited_correct": 3,
     "relevant": 3,
     "relevant_found": 3,
-    "unsupported": [
-     "storage_full"
-    ],
+    "unsupported": [],
     "covered": true,
     "correct_silence": null,
     "run": "completed",
     "error": null,
     "unresolved": [],
-    "rejected": [],
-    "seconds": 0.021,
+    "rejected": [
+     "storage_full"
+    ],
+    "seconds": 0.054,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
-    "est_tokens": 420
+    "est_tokens": 884
    }
   },
   {
@@ -555,7 +543,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00017,
+    "seconds": 0.00021,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -578,7 +566,7 @@
     "rejected": [
      "network_fault"
     ],
-    "seconds": 0.036,
+    "seconds": 0.047,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -606,7 +594,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00021,
+    "seconds": 0.00022,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -627,7 +615,7 @@
     "error": null,
     "unresolved": [],
     "rejected": [],
-    "seconds": 0.023,
+    "seconds": 0.028,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -655,7 +643,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00014,
+    "seconds": 0.00015,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -676,7 +664,7 @@
     "error": null,
     "unresolved": [],
     "rejected": [],
-    "seconds": 0.023,
+    "seconds": 0.025,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -706,7 +694,7 @@
     "covered": false,
     "correct_silence": null,
     "error": null,
-    "seconds": 9e-05,
+    "seconds": 0.00011,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -729,7 +717,7 @@
     "rejected": [
      "dependency_failure"
     ],
-    "seconds": 0.039,
+    "seconds": 0.074,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -760,7 +748,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00029,
+    "seconds": 0.00022,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -783,7 +771,7 @@
     "rejected": [
      "bad_deployment"
     ],
-    "seconds": 0.036,
+    "seconds": 0.05,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -814,7 +802,7 @@
     "covered": true,
     "correct_silence": null,
     "error": null,
-    "seconds": 0.00013,
+    "seconds": 0.00015,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -837,7 +825,7 @@
     "rejected": [
      "credential_expiry"
     ],
-    "seconds": 0.035,
+    "seconds": 0.047,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -865,7 +853,7 @@
     "covered": null,
     "correct_silence": false,
     "error": null,
-    "seconds": 8e-05,
+    "seconds": 9e-05,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,
@@ -886,7 +874,7 @@
      "dependency_failure"
     ],
     "rejected": [],
-    "seconds": 0.069,
+    "seconds": 0.066,
     "calls": 0,
     "tokens": 0,
     "usd": 0.0,

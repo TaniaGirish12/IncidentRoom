@@ -47,3 +47,11 @@ Code so far was written with the AI assistant Claude Code; commits carry a co-au
 **Still open:** live Gemini results ([1](https://github.com/TaniaGirish12/IncidentRoom/issues/1)), independent scenario review ([2](https://github.com/TaniaGirish12/IncidentRoom/issues/2)), usability review ([3](https://github.com/TaniaGirish12/IncidentRoom/issues/3)), and the reviewer error in S08 ([4](https://github.com/TaniaGirish12/IncidentRoom/issues/4)).
 
 **Team:** Members B and C have not contributed yet. Their names still need to be added to the proposal.
+
+## 28 December 2026: reviewer checks the affected service
+
+**Contributor:** Tania Girish, with Claude Code. [Issue 4](https://github.com/TaniaGirish12/IncidentRoom/issues/4), scenarios in [14e041f](https://github.com/TaniaGirish12/IncidentRoom/commit/14e041f).
+
+- Committed eight new scenarios first. The v1.0 reviewer failed on all four with an unrelated fault, so S08 was not a single case.
+- After the fix, unsupported causes on the new set fell from 4 to 0.
+- **Cost of the change:** in R04 a real cause stays unresolved, because no log line links the two services.

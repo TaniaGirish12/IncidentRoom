@@ -80,6 +80,7 @@ class Objection(Strict):
 class ReviewInput(Strict):
     draft: Draft
     evidence: list[Line]
+    affected_services: list[str] = []  # empty when unknown, as for HDFS blocks
 
 
 class ReviewOutput(Strict):
