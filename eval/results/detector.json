@@ -1,0 +1,75 @@
+{
+  "threshold": 0.6,
+  "heldout_200": {
+    "keyword_baseline": {
+      "n": 200,
+      "anomalous": 60,
+      "precision": 0.5732,
+      "recall": 0.7833,
+      "f1": 0.662,
+      "false_alarms": 35,
+      "missed": 13
+    },
+    "detector": {
+      "n": 200,
+      "anomalous": 60,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alarms": 0,
+      "missed": 0
+    }
+  },
+  "heldout_unseen_patterns": {
+    "keyword_baseline": {
+      "n": 4,
+      "anomalous": 3,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571,
+      "false_alarms": 1,
+      "missed": 0
+    },
+    "detector": {
+      "n": 4,
+      "anomalous": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_alarms": 0,
+      "missed": 0
+    }
+  },
+  "natural_rate_20000": {
+    "keyword_baseline_template_words_only": {
+      "n": 20000,
+      "anomalous": 565,
+      "precision": 0.0745,
+      "recall": 0.6283,
+      "f1": 0.1332,
+      "false_alarms": 4410,
+      "missed": 210
+    },
+    "detector": {
+      "n": 20000,
+      "anomalous": 565,
+      "precision": 0.9512,
+      "recall": 1.0,
+      "f1": 0.975,
+      "false_alarms": 29,
+      "missed": 0
+    }
+  },
+  "natural_unseen_patterns": {
+    "detector": {
+      "n": 219,
+      "anomalous": 33,
+      "precision": 0.541,
+      "recall": 1.0,
+      "f1": 0.7021,
+      "false_alarms": 28,
+      "missed": 0
+    }
+  },
+  "errors_heldout": []
+}
