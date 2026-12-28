@@ -1,0 +1,32 @@
+{
+  "source": "LogHub HDFS_v1, https://github.com/logpai/loghub, Zenodo record 8196385",
+  "archive_md5": "76a24b4d9a6164d543fb275f89773260",
+  "seed": 20261228,
+  "splits": {
+    "train": {
+      "blocks": 2000,
+      "anomalous": 600
+    },
+    "dev": {
+      "blocks": 500,
+      "anomalous": 100
+    },
+    "heldout": {
+      "blocks": 200,
+      "anomalous": 60
+    },
+    "demo": {
+      "blocks": 40,
+      "anomalous": 6
+    },
+    "natural": {
+      "blocks": 20000,
+      "anomalous": 565
+    }
+  },
+  "raw_lines": {
+    "heldout": 3821,
+    "demo": 760
+  },
+  "template_mismatches_vs_loghub": 0
+}
